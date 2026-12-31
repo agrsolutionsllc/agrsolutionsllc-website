@@ -20,6 +20,10 @@
 .agr-choice-field:focus-within .agr-choice-group{border-radius:9px}
 @media(max-width:520px){.agr-choice-button{min-width:70px;padding:9px 12px;font-size:14px}}
 </style>
+<style id="agrTaxFieldCaseStyle">
+#intakeForm [data-agr-case="upper"]{text-transform:uppercase;}
+#intakeForm [data-agr-case="lower"]{text-transform:lowercase;}
+</style>
 </head>
 <body>
 <header class="top"><div class="top-inner"><div class="brand">AGR SOLUTIONS LLC<small>Formulario privado del cliente</small></div><div>TAX</div></div></header>
@@ -544,6 +548,43 @@ const API=(location.hostname==='127.0.0.1'||location.hostname==='localhost')
   : 'https://agrsolutionsllc-website-stripe-backend-gabytarc3-8851.vercel.app';
 const token=new URLSearchParams(location.search).get('token')||'';
 const form=document.getElementById('intakeForm'),loading=document.getElementById('loading'),formArea=document.getElementById('formArea'),errorPage=document.getElementById('errorPage'),errorMessage=document.getElementById('errorMessage'),statusBox=document.getElementById('statusBox'),progressBar=document.getElementById('progressBar'),progressText=document.getElementById('progressText'),spouseSection=document.getElementById('spouseSection'),maritalStatus=document.getElementById('maritalStatus'),selfEmployment=document.getElementById('hasSelfEmployment'),scheduleCBlock=document.getElementById('scheduleCBlock'),estimatedSelect=document.getElementById('madeEstimatedPayments'),estimatedBlock=document.getElementById('estimatedPaymentBlock'),dependentsList=document.getElementById('dependentsList');
+/* AGR_TAX_FIELD_CASE_V1 - texto real, no solo apariencia. */
+function agrTaxFieldCase(el){
+  if(!el||!el.name||el.disabled)return '';
+  const tag=String(el.tagName||'').toLowerCase(),type=String(el.type||'').toLowerCase();
+  if(tag==='textarea')return 'upper';
+  if(tag!=='input')return '';
+  if(type==='email'||(type==='text'&&/email|correo/i.test(el.name)))return 'lower';
+  return ['text','search','tel'].includes(type)?'upper':'';
+}
+function agrTaxNormalizeField(el){
+  const mode=agrTaxFieldCase(el);
+  if(!mode)return;
+  el.setAttribute('data-agr-case',mode);
+  el.setAttribute('autocapitalize',mode==='lower'?'none':'characters');
+  if(mode==='lower'){el.setAttribute('autocomplete','email');el.setAttribute('spellcheck','false');}
+  const old=String(el.value??'');
+  const convert=s=>mode==='lower'?s.toLowerCase():s.toUpperCase();
+  const next=convert(old);
+  if(next===old)return;
+  let start=null,end=null,direction='none';
+  try{start=el.selectionStart;end=el.selectionEnd;direction=el.selectionDirection||'none';}catch(_){}
+  el.value=next;
+  if(start!==null&&end!==null&&typeof el.setSelectionRange==='function'){
+    try{el.setSelectionRange(convert(old.slice(0,start)).length,convert(old.slice(0,end)).length,direction);}catch(_){}
+  }
+}
+function agrTaxNormalizeAll(){
+  form.querySelectorAll('input,textarea').forEach(agrTaxNormalizeField);
+}
+for(const event of ['input','change','focusin','focusout','compositionend']){
+  form.addEventListener(event,e=>{
+    if(e.isComposing&&event==='input')return;
+    agrTaxNormalizeField(e.target);
+  },true);
+}
+agrTaxNormalizeAll();
+
 let dependentCounter=0;
 let returningTaxClient=false;
 let intakeTaxYear='', annual2026=false;
@@ -957,6 +998,7 @@ Eliminar
 
   bindRemovers();
   syncAnnual2026();
+  agrTaxNormalizeAll();
 }
 function bindRemovers(){
 
@@ -1105,6 +1147,7 @@ function agrDependentNameV64(i){
   const old=read('name');return {firstName,middleName,lastName,secondLastName,name:firstName&&lastName?[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' '):old||[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' ')};
 }
 function collectAnswers(){
+  agrTaxNormalizeAll();
   const a={};
   const fd=new FormData(form);
 
@@ -1164,7 +1207,7 @@ function collectAnswers(){
     }
     delete a.creditsNone; // 2026 no blanket declaration of no credits from this hidden control.
     collectIncome2026(a);
-    a.irs2026AnioFiscal='2026';a.irs2026Version='1040-2026-v9';
+    a.irs2026AnioFiscal='2026';a.irs2026Version='1040-2026-v10';
   }
   if(!annual2026)collectHealthEdu2026(a);
   a.taxIntakeType='tax-master';
@@ -1911,7 +1954,8 @@ form.addEventListener('input',e=>{
   }
 });
 async function save(show=true){
-  if(annual2026&&agr2026PriorSignature&&(agr2026PriorVersion!=='1040-2026-v9'||agr2026AnnualEdited)){
+  agrTaxNormalizeAll();
+  if(annual2026&&agr2026PriorSignature&&(agr2026PriorVersion!=='1040-2026-v10'||agr2026AnnualEdited)){
     const sig=document.getElementById('taxSignatureData').value;
     if(!sig||sig===agr2026PriorSignature)throw new Error('Este intake ya tenía una firma. Para actualizar las respuestas, borre la firma anterior y firme de nuevo antes de guardar. La copia anterior no se ha cambiado.');
   }
@@ -1996,6 +2040,7 @@ async function load(){
     syncIncome2026();
     fillAnswers(loadedAnswers);
     syncAnnual2026();
+    agrTaxNormalizeAll();
 
     loading.classList.add('hidden');
     formArea.classList.remove('hidden');
@@ -2044,61 +2089,7 @@ load();
 setupTaxSignature();
 })();
 </script>
-<script id="agrFieldCaseNormalizer">
-(function(){
 
-  function normalizeField(el){
-    if(!el || !('value' in el)) return;
-
-    const tag=(el.tagName||'').toLowerCase();
-    const type=(el.type||'').toLowerCase();
-
-    if(tag!=='input' && tag!=='textarea') return;
-
-    // EMAIL siempre en minúsculas
-    if(type==='email' || String(el.name||'').toLowerCase().includes('email')){
-      const lower=String(el.value||'').toLowerCase();
-      if(el.value!==lower) el.value=lower;
-      return;
-    }
-
-    // No modificar estos tipos
-    if([
-      'date','number','checkbox','radio','hidden',
-      'file','range','color','time','datetime-local',
-      'month','week'
-    ].includes(type)){
-      return;
-    }
-
-    // Todo otro texto en MAYÚSCULAS
-    const upper=String(el.value||'').toUpperCase();
-    if(el.value!==upper) el.value=upper;
-  }
-
-  function normalizeAll(){
-    document.querySelectorAll('input, textarea').forEach(normalizeField);
-  }
-
-  // Mientras el cliente escribe
-  document.addEventListener('input',function(e){
-    normalizeField(e.target);
-  },true);
-
-  document.addEventListener('change',function(e){
-    normalizeField(e.target);
-  },true);
-
-  // Normalizar datos ya cargados del draft
-  document.addEventListener('DOMContentLoaded',function(){
-    normalizeAll();
-    setTimeout(normalizeAll,300);
-    setTimeout(normalizeAll,1000);
-    setTimeout(normalizeAll,2000);
-  });
-
-})();
-</script>
 </body>
 </html>
 
