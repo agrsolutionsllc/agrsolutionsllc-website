@@ -109,7 +109,7 @@
 </div>
 
 <div class="field">
-  <label>Segundo nombre</label>
+  <label>Segundo nombre (si tiene)</label>
   <input name="taxpayerMiddleName">
 </div>
 
@@ -119,7 +119,7 @@
 </div>
 
 <div class="field">
-  <label>Segundo apellido</label>
+  <label>Segundo apellido (si tiene)</label>
   <input name="taxpayerSecondLastName">
 </div>
 
@@ -132,7 +132,7 @@
   <label>SSN o ITIN</label>
   <input name="taxpayerTaxId">
 </div>
-<div class="field"><label>Ocupación</label><input name="taxpayerOccupation"></div><div class="field"><label>Teléfono</label><input name="taxpayerPhone"></div>
+<div class="field full"><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="grid"><div class="field"><label for="irs2026AutorizacionLaboralContribuyente">Al presentar la declaración, ¿es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar en EE. UU.?</label><select id="irs2026AutorizacionLaboralContribuyente" name="irs2026AutorizacionLaboralContribuyente" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026SSNValidoContribuyente">¿Tiene un Seguro Social válido para trabajar en EE. UU.?</label><select id="irs2026SSNValidoContribuyente" name="irs2026SSNValidoContribuyente" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div></fieldset></div><div class="field"><label>Ocupación</label><input name="taxpayerOccupation"></div><div class="field"><label>Teléfono</label><input name="taxpayerPhone"></div>
 <div class="field"><label>Email</label><input type="email" name="taxpayerEmail"></div><div class="field"><label>IP PIN del IRS</label><input name="taxpayerIpPin"></div>
 <div class="field full">
   <label>Dirección / Calle y número</label>
@@ -154,12 +154,7 @@
 
 <div class="field">
   <label>Estado</label>
-  <input
-    name="taxpayerState"
-    required
-    maxlength="2"
-    placeholder="Ej. CT"
-  >
+  <select name="taxpayerState" id="taxpayerState" required><option value="">Seleccione un estado</option><option value="AL">Alabama (AL)</option><option value="AK">Alaska (AK)</option><option value="AZ">Arizona (AZ)</option><option value="AR">Arkansas (AR)</option><option value="CA">California (CA)</option><option value="CO">Colorado (CO)</option><option value="CT">Connecticut (CT)</option><option value="DE">Delaware (DE)</option><option value="FL">Florida (FL)</option><option value="GA">Georgia (GA)</option><option value="HI">Hawaii (HI)</option><option value="ID">Idaho (ID)</option><option value="IL">Illinois (IL)</option><option value="IN">Indiana (IN)</option><option value="IA">Iowa (IA)</option><option value="KS">Kansas (KS)</option><option value="KY">Kentucky (KY)</option><option value="LA">Louisiana (LA)</option><option value="ME">Maine (ME)</option><option value="MD">Maryland (MD)</option><option value="MA">Massachusetts (MA)</option><option value="MI">Michigan (MI)</option><option value="MN">Minnesota (MN)</option><option value="MS">Mississippi (MS)</option><option value="MO">Missouri (MO)</option><option value="MT">Montana (MT)</option><option value="NE">Nebraska (NE)</option><option value="NV">Nevada (NV)</option><option value="NH">New Hampshire (NH)</option><option value="NJ">New Jersey (NJ)</option><option value="NM">New Mexico (NM)</option><option value="NY">New York (NY)</option><option value="NC">North Carolina (NC)</option><option value="ND">North Dakota (ND)</option><option value="OH">Ohio (OH)</option><option value="OK">Oklahoma (OK)</option><option value="OR">Oregon (OR)</option><option value="PA">Pennsylvania (PA)</option><option value="RI">Rhode Island (RI)</option><option value="SC">South Carolina (SC)</option><option value="SD">South Dakota (SD)</option><option value="TN">Tennessee (TN)</option><option value="TX">Texas (TX)</option><option value="UT">Utah (UT)</option><option value="VT">Vermont (VT)</option><option value="VA">Virginia (VA)</option><option value="WA">Washington (WA)</option><option value="WV">West Virginia (WV)</option><option value="WI">Wisconsin (WI)</option><option value="WY">Wyoming (WY)</option><optgroup label="Distrito y territorios"><option value="DC">District of Columbia (DC)</option><option value="PR">Puerto Rico (PR)</option><option value="GU">Guam (GU)</option><option value="VI">U.S. Virgin Islands (VI)</option><option value="AS">American Samoa (AS)</option><option value="MP">Northern Mariana Islands (MP)</option></optgroup></select>
 </div>
 
 <div class="field">
@@ -192,16 +187,20 @@
 </div>
 
 <div class="field">
-  <label>Segundo nombre / Middle name</label>
+  <label>Segundo nombre (si tiene)</label>
   <input name="spouseMiddleName">
 </div>
 
 <div class="field">
-  <label>Apellido(s)</label>
-  <input name="spouseLastName">
+  <label>Primer apellido</label>
+  <input name="spouseFirstLastName">
+</div>
+<div class="field">
+  <label>Segundo apellido (si tiene)</label>
+  <input name="spouseSecondLastName">
 </div>
 <div class="field"><label>Fecha de nacimiento</label><input type="date" name="spouseDOB"></div><div class="field"><label>SSN o ITIN</label><input name="spouseTaxId"></div>
-<div class="field"><label>Ocupación</label><input name="spouseOccupation"></div><div class="field"><label>IP PIN del IRS</label><input name="spouseIpPin"></div>
+<div class="field full"><fieldset data-agr-annual-2026 id="agrSpouseIdentityV64" class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="grid"><div class="field"><label for="irs2026AutorizacionLaboralConyuge">Al presentar la declaración, ¿su cónyuge es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar en EE. UU.?</label><select id="irs2026AutorizacionLaboralConyuge" name="irs2026AutorizacionLaboralConyuge"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026SSNValidoConyuge">¿Su cónyuge tiene un Seguro Social válido para trabajar en EE. UU.?</label><select id="irs2026SSNValidoConyuge" name="irs2026SSNValidoConyuge"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div></fieldset></div><div class="field"><label>Ocupación</label><input name="spouseOccupation"></div><div class="field"><label>IP PIN del IRS</label><input name="spouseIpPin"></div>
 </div><p class="muted">AGR revisará cuál estado civil tributario corresponde.</p></div></details>
 
 <details class="tax-section" id="dependentsSection">
@@ -549,8 +548,8 @@ let dependentCounter=0;
 let returningTaxClient=false;
 let intakeTaxYear='', annual2026=false;
 let agr2026PriorSignature='',agr2026PriorVersion='',agr2026AnnualEdited=false;
-const agrV5HistoricalLabels={"irs2026PagoAplicado2025":"Reembolso anterior aplicado a impuestos de 2026 (respuesta histórica)","irs2026SSNFechaLimite": "¿El SSN válido para empleo fue emitido antes de la fecha límite de la declaración, incluidas extensiones?", "irs2026ResidenciaFiscalConyuge": "¿Necesita revisar una elección para tratar a un cónyuge extranjero no residente o de doble estatus como residente fiscal de EE. UU. todo el año?", "irs2026SeparacionConyugal": "¿Vivió separado de su cónyuge los últimos seis meses de 2026 o estuvo legalmente separado y no convivió al finalizar el año?", "irs2026PersonaCalificadaHOH": "Persona que podría calificar para Head of Household y gastos del hogar que usted pagó", "irs2026Formulario1099DA": "¿Recibió Form 1099-DA u otros reportes de activos digitales?", "irs2026RevisionCreditos": "¿Desea que AGR revise posibles créditos por ingresos del trabajo, hijos, universidad o adopción?", "irs2026BeneficioFederalElegibilidad": "Para esta revisión: ¿usted (o su cónyuge si presenta conjuntamente) es ciudadano, nacional de EE. UU. o extranjero calificado según las reglas federales de beneficios?", "irs2026BeneficioFederalPreferencia": "Si AGR determina que corresponde, ¿desea recibir la parte reembolsable que constituye beneficio público federal?", "irs2026EICPreferencia": "Si reúne los requisitos del EIC, ¿desea que AGR lo evalúe para reclamarlo o desea conversar sobre no reclamarlo?", "irs2026PropinasVoluntarias": "¿Las propinas fueron voluntarias, no cargos obligatorios de servicio?", "irs2026PropinasW2": "Propinas que figuran en W-2, casilla 12 código TP (total, si lo conoce)", "irs2026PropinasOtros": "Propinas informadas fuera del W-2 (si lo conoce)", "irs2026PropinasDetalleFuentes": "Detalle de propinas por empleador o plataforma (cada W-2 / 1099)", "irs2026PropinasNoReportadas": "¿Tuvo propinas que no informó al empleador o que requieren revisar el Formulario 4137?", "irs2026PropinasNegocio": "¿Recibió propinas como trabajador independiente o por medio de su negocio?", "irs2026HorasExtraW2": "Total reportado en W-2, casilla 12 código TT (si lo conoce)", "irs2026HorasExtraDetalleFuentes": "Detalle de overtime por trabajador y empleador o pagador", "irs2026HorasExtraFLSA": "¿Conoce si las horas extra fueron pagadas conforme a la ley federal FLSA (no solo por contrato, fin de semana o política del empleador)?", "irs2026HorasExtraPrima": "¿Cuenta con un desglose de la parte adicional del pago de horas extra, separado del salario ordinario?", "irs2026VIN": "VIN del vehículo (si lo tiene)", "irs2026AutoPrimerUso": "¿Fue usted el primer usuario del vehículo?", "irs2026AutoEnsambladoEEUU": "¿El ensamblaje final fue en EE. UU.?", "irs2026InteresesAuto": "Intereses pagados en 2026, no el pago total del préstamo", "irs2026AutoGarantia": "¿El préstamo está garantizado por el vehículo comprado?", "irs2026AutoUsoMixto": "¿El vehículo también se utilizó para negocio o trabajo por cuenta propia?", "irs2026AutoRefinanciado": "¿Refinanció el préstamo o tuvo más de un vehículo elegible?", "irs2026AutoDetalleAdicional": "Otros vehículos, refinanciamiento o detalles de uso", "irs2026Mayor65": "¿Usted o su cónyuge cumplieron 65 años antes del 2 de enero de 2027?", "irs2026DonacionesDetalle": "Detalle de donaciones monetarias", "irs2026DonacionesDAF": "¿Alguna fue a un fondo administrado por donantes u organización de apoyo?", "irs2026SeguroHipotecarioMonto": "Total de primas de seguro hipotecario pagadas (si lo conoce)", "irs2026SeguroHipotecario1098": "¿Tiene Form 1098 o comprobante del prestamista?", "irs2026ImpuestosLocales": "¿Pagó impuestos sobre propiedad, ventas o ingresos estatales/locales?", "irs2026EducadorDetalle": "Detalle de gastos de educador", "irs2026DesastreDetalle": "Fecha, lugar, tipo de desastre y pérdida no reembolsada", "irs2026ApuestasGanancias": "Ganancias de apuestas (total aproximado)", "irs2026ApuestasPerdidas": "Pérdidas de apuestas documentadas (total aproximado)", "irs2026ApuestasRegistros": "¿Tiene W-2G, estados de cuenta o registro de apuestas?", "irs2026CuidadoDetalle": "Detalle de cuidado de niños/dependientes", "irs2026CuidadoTrabajo": "¿El cuidado permitió que usted y, si corresponde, su cónyuge trabajaran o buscaran empleo?", "irs2026BeneficioCuidadoEmpleador": "¿Recibió beneficios de cuidado del empleador (W-2 casilla 10)?", "irs2026CuidadoBeneficioMonto": "Beneficios de cuidado del empleador W-2 casilla 10 (monto)", "irs2026EducacionSSN": "¿El contribuyente (o uno de los cónyuges en declaración conjunta) y cada estudiante reclamado como dependiente cumplen el requisito de SSN válido para empleo, emitido antes de la fecha límite, incluidas extensiones?", "irs2026EducacionDetalle": "Detalle de cada estudiante", "irs2026EducacionAOTCPrevio": "¿El crédito AOTC ya fue reclamado por el estudiante durante cuatro años fiscales anteriores?", "irs2026EducacionMedioTiempo": "¿El estudiante estuvo matriculado al menos medio tiempo en un programa de credencial/título elegible?", "irs2026AdopcionDetalle": "Detalle de adopción", "irs2026MarketplaceCambios": "¿Cambió el ingreso, hogar o cobertura durante el año, o comparte póliza con otra declaración?", "irs2026MarketplaceAnticipo": "¿Recibió ayuda anticipada del crédito de prima (APTC) en su póliza Marketplace?", "irs2026MarketplaceOtraCobertura": "¿Usted o algún miembro del hogar podía acceder a cobertura del empleador, Medicare, Medicaid u otro seguro durante algún mes?", "irs2026MarketplaceDetalle": "Cambios de cobertura, hogar e ingresos para Form 8962", "irs2026CuentaMenorExistente": "¿Ya existe una cuenta Trump o se recibió aviso de inscripción o aportación federal para algún menor?", "irs2026CuentaMenorDetalle": "Menores para quienes desea revisar la cuenta", "irs2026Ceguera": "¿Usted o su cónyuge cumplen la definición tributaria de ceguera al finalizar 2026?", "irs2026ConyugeDetalla": "Si presenta casado por separado, ¿su cónyuge detallará deducciones?", "irs2026DobleEstatus": "¿Usted o su cónyuge tuvieron doble estatus de residencia fiscal o residencia fuera de EE. UU. durante 2026?", "irs2026HijoNoDependiente": "Si incluye un hijo que califica para HOH o cónyuge sobreviviente pero no será reclamado como dependiente, identifíquelo sin SSN.", "irs2026PagosExConyuge": "¿Hizo pagos estimados federales de 2026 junto con su excónyuge?", "irs2026PagoAplicadoMonto": "Monto aplicado (si lo conoce)", "irs2026RothCatchUp": "¿Realizó aportaciones adicionales catch-up a un plan de jubilación del empleador en 2026, con salarios de ese empleador superiores a $150,000 en 2025?", "irs2026QBIActividad": "Si tuvo un negocio o participación en una actividad empresarial, ¿participó activamente en su operación?", "irs2026IngresosExteriorDetalle": "Tipo de ingreso extranjero, país y documentos disponibles", "irs2026OcupacionPropinas": "¿En qué trabajo o actividad recibió propinas?", "irs2026PropinasDocumentos": "¿Qué comprobantes tiene?", "irs2026EmpleadorHorasExtra": "¿En qué empresa recibió horas extra?", "irs2026HorasExtraComprobantes": "¿Tiene W-2 o comprobantes de pago?", "irs2026FechaCompraAuto": "Fecha de compra (si la conoce)", "irs2026Formulario1098VLI": "¿Tiene un estado de intereses del préstamo?", "irs2026MontoDonaciones": "Total aproximado de donaciones", "irs2026RecibosDonaciones": "¿Tiene comprobantes?", "irs2026MontoCuidado": "¿Cuánto pagó aproximadamente?", "irs2026Formulario1098T": "¿Tiene el formulario 1098-T y comprobantes?", "irs2026Formulario1095A": "¿Tiene todos los formularios 1095-A?", "irs2026EstadoCivilFiscal": "¿Cómo espera declarar sus impuestos?", "irs2026CuentaMenor": "¿Desea información sobre cuentas Trump para menores?", "irs2026AutorizacionLaboralContribuyente": "Al presentar, ¿es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar en EE. UU.?", "irs2026AutorizacionLaboralConyuge": "¿Su cónyuge es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar?", "irs2026CostoHogar": "¿Pagó más de la mitad de los gastos de mantener su hogar?", "irs2026EnergiaAnterior": "¿Tiene créditos de energía de años anteriores o un vehículo limpio contratado antes del 01/10/2025?", "irs2026HogarPrincipalConyuge": "¿Su cónyuge vivió principalmente en EE. UU. más de la mitad de 2026?", "irs2026IngresosExterior": "¿Recibió ingresos del extranjero o pagó impuestos en otro país?", "irs2026SSNValidoContribuyente": "¿Tiene un Seguro Social válido para trabajar?", "irs2026SSNValidoConyuge": "¿Su cónyuge tiene Seguro Social válido para trabajar?", "cryptoTransactions": "Selección anterior de transacciones de activos digitales", "cryptoBoughtHeld": "Compra o tenencia anterior de activos digitales", "cryptoSoldExchangedSpent": "Venta o intercambio anterior de activos digitales", "cryptoReceivedEarned": "Activos digitales recibidos anteriormente", "cryptoHasCompleteHistory": "Historial de activos digitales anteriormente indicado", "cryptoReceived1099": "Formulario de activos digitales anteriormente indicado", "cryptoPlatformsWallets": "Plataformas anteriormente indicadas", "irs2026Universidad": "Gastos universitarios informados en el cuestionario anterior"};
-let agrV5Historical={},agrV5CommonPrior={},agrV5PreviousNote='';
+const agrV5HistoricalLabels={"irs2026PagoAplicado2025": "Reembolso anterior aplicado a impuestos de 2026 (respuesta histórica)", "irs2026SSNFechaLimite": "¿El SSN válido para empleo fue emitido antes de la fecha límite de la declaración, incluidas extensiones?", "irs2026ResidenciaFiscalConyuge": "¿Necesita revisar una elección para tratar a un cónyuge extranjero no residente o de doble estatus como residente fiscal de EE. UU. todo el año?", "irs2026SeparacionConyugal": "¿Vivió separado de su cónyuge los últimos seis meses de 2026 o estuvo legalmente separado y no convivió al finalizar el año?", "irs2026PersonaCalificadaHOH": "Persona que podría calificar para Head of Household y gastos del hogar que usted pagó", "irs2026Formulario1099DA": "¿Recibió Form 1099-DA u otros reportes de activos digitales?", "irs2026RevisionCreditos": "¿Desea que AGR revise posibles créditos por ingresos del trabajo, hijos, universidad o adopción?", "irs2026BeneficioFederalElegibilidad": "Para esta revisión: ¿usted (o su cónyuge si presenta conjuntamente) es ciudadano, nacional de EE. UU. o extranjero calificado según las reglas federales de beneficios?", "irs2026BeneficioFederalPreferencia": "Si AGR determina que corresponde, ¿desea recibir la parte reembolsable que constituye beneficio público federal?", "irs2026EICPreferencia": "Si reúne los requisitos del EIC, ¿desea que AGR lo evalúe para reclamarlo o desea conversar sobre no reclamarlo?", "irs2026PropinasVoluntarias": "¿Las propinas fueron voluntarias, no cargos obligatorios de servicio?", "irs2026PropinasW2": "Propinas que figuran en W-2, casilla 12 código TP (total, si lo conoce)", "irs2026PropinasOtros": "Propinas informadas fuera del W-2 (si lo conoce)", "irs2026PropinasDetalleFuentes": "Detalle de propinas por empleador o plataforma (cada W-2 / 1099)", "irs2026PropinasNoReportadas": "¿Tuvo propinas que no informó al empleador o que requieren revisar el Formulario 4137?", "irs2026PropinasNegocio": "¿Recibió propinas como trabajador independiente o por medio de su negocio?", "irs2026HorasExtraW2": "Total reportado en W-2, casilla 12 código TT (si lo conoce)", "irs2026HorasExtraDetalleFuentes": "Detalle de overtime por trabajador y empleador o pagador", "irs2026HorasExtraFLSA": "¿Conoce si las horas extra fueron pagadas conforme a la ley federal FLSA (no solo por contrato, fin de semana o política del empleador)?", "irs2026HorasExtraPrima": "¿Cuenta con un desglose de la parte adicional del pago de horas extra, separado del salario ordinario?", "irs2026VIN": "VIN del vehículo (si lo tiene)", "irs2026AutoPrimerUso": "¿Fue usted el primer usuario del vehículo?", "irs2026AutoEnsambladoEEUU": "¿El ensamblaje final fue en EE. UU.?", "irs2026InteresesAuto": "Intereses pagados en 2026, no el pago total del préstamo", "irs2026AutoGarantia": "¿El préstamo está garantizado por el vehículo comprado?", "irs2026AutoUsoMixto": "¿El vehículo también se utilizó para negocio o trabajo por cuenta propia?", "irs2026AutoRefinanciado": "¿Refinanció el préstamo o tuvo más de un vehículo elegible?", "irs2026AutoDetalleAdicional": "Otros vehículos, refinanciamiento o detalles de uso", "irs2026Mayor65": "¿Usted o su cónyuge cumplieron 65 años antes del 2 de enero de 2027?", "irs2026DonacionesDetalle": "Detalle de donaciones monetarias", "irs2026DonacionesDAF": "¿Alguna fue a un fondo administrado por donantes u organización de apoyo?", "irs2026SeguroHipotecarioMonto": "Total de primas de seguro hipotecario pagadas (si lo conoce)", "irs2026SeguroHipotecario1098": "¿Tiene Form 1098 o comprobante del prestamista?", "irs2026ImpuestosLocales": "¿Pagó impuestos sobre propiedad, ventas o ingresos estatales/locales?", "irs2026EducadorDetalle": "Detalle de gastos de educador", "irs2026DesastreDetalle": "Fecha, lugar, tipo de desastre y pérdida no reembolsada", "irs2026ApuestasGanancias": "Ganancias de apuestas (total aproximado)", "irs2026ApuestasPerdidas": "Pérdidas de apuestas documentadas (total aproximado)", "irs2026ApuestasRegistros": "¿Tiene W-2G, estados de cuenta o registro de apuestas?", "irs2026CuidadoDetalle": "Detalle de cuidado de niños/dependientes", "irs2026CuidadoTrabajo": "¿El cuidado permitió que usted y, si corresponde, su cónyuge trabajaran o buscaran empleo?", "irs2026BeneficioCuidadoEmpleador": "¿Recibió beneficios de cuidado del empleador (W-2 casilla 10)?", "irs2026CuidadoBeneficioMonto": "Beneficios de cuidado del empleador W-2 casilla 10 (monto)", "irs2026EducacionSSN": "¿El contribuyente (o uno de los cónyuges en declaración conjunta) y cada estudiante reclamado como dependiente cumplen el requisito de SSN válido para empleo, emitido antes de la fecha límite, incluidas extensiones?", "irs2026EducacionDetalle": "Detalle de cada estudiante", "irs2026EducacionAOTCPrevio": "¿El crédito AOTC ya fue reclamado por el estudiante durante cuatro años fiscales anteriores?", "irs2026EducacionMedioTiempo": "¿El estudiante estuvo matriculado al menos medio tiempo en un programa de credencial/título elegible?", "irs2026AdopcionDetalle": "Detalle de adopción", "irs2026MarketplaceCambios": "¿Cambió el ingreso, hogar o cobertura durante el año, o comparte póliza con otra declaración?", "irs2026MarketplaceAnticipo": "¿Recibió ayuda anticipada del crédito de prima (APTC) en su póliza Marketplace?", "irs2026MarketplaceOtraCobertura": "¿Usted o algún miembro del hogar podía acceder a cobertura del empleador, Medicare, Medicaid u otro seguro durante algún mes?", "irs2026MarketplaceDetalle": "Cambios de cobertura, hogar e ingresos para Form 8962", "irs2026CuentaMenorExistente": "¿Ya existe una cuenta Trump o se recibió aviso de inscripción o aportación federal para algún menor?", "irs2026CuentaMenorDetalle": "Menores para quienes desea revisar la cuenta", "irs2026Ceguera": "¿Usted o su cónyuge cumplen la definición tributaria de ceguera al finalizar 2026?", "irs2026ConyugeDetalla": "Si presenta casado por separado, ¿su cónyuge detallará deducciones?", "irs2026DobleEstatus": "¿Usted o su cónyuge tuvieron doble estatus de residencia fiscal o residencia fuera de EE. UU. durante 2026?", "irs2026HijoNoDependiente": "Si incluye un hijo que califica para HOH o cónyuge sobreviviente pero no será reclamado como dependiente, identifíquelo sin SSN.", "irs2026PagosExConyuge": "¿Hizo pagos estimados federales de 2026 junto con su excónyuge?", "irs2026PagoAplicadoMonto": "Monto aplicado (si lo conoce)", "irs2026RothCatchUp": "¿Realizó aportaciones adicionales catch-up a un plan de jubilación del empleador en 2026, con salarios de ese empleador superiores a $150,000 en 2025?", "irs2026QBIActividad": "Si tuvo un negocio o participación en una actividad empresarial, ¿participó activamente en su operación?", "irs2026IngresosExteriorDetalle": "Tipo de ingreso extranjero, país y documentos disponibles", "irs2026OcupacionPropinas": "¿En qué trabajo o actividad recibió propinas?", "irs2026PropinasDocumentos": "¿Qué comprobantes tiene?", "irs2026EmpleadorHorasExtra": "¿En qué empresa recibió horas extra?", "irs2026HorasExtraComprobantes": "¿Tiene W-2 o comprobantes de pago?", "irs2026FechaCompraAuto": "Fecha de compra (si la conoce)", "irs2026Formulario1098VLI": "¿Tiene un estado de intereses del préstamo?", "irs2026MontoDonaciones": "Total aproximado de donaciones", "irs2026RecibosDonaciones": "¿Tiene comprobantes?", "irs2026MontoCuidado": "¿Cuánto pagó aproximadamente?", "irs2026Formulario1098T": "¿Tiene el formulario 1098-T y comprobantes?", "irs2026Formulario1095A": "¿Tiene todos los formularios 1095-A?", "irs2026EstadoCivilFiscal": "¿Cómo espera declarar sus impuestos?", "irs2026CuentaMenor": "¿Desea información sobre cuentas Trump para menores?", "irs2026CostoHogar": "¿Pagó más de la mitad de los gastos de mantener su hogar?", "irs2026EnergiaAnterior": "¿Tiene créditos de energía de años anteriores o un vehículo limpio contratado antes del 01/10/2025?", "irs2026HogarPrincipalConyuge": "¿Su cónyuge vivió principalmente en EE. UU. más de la mitad de 2026?", "irs2026IngresosExterior": "¿Recibió ingresos del extranjero o pagó impuestos en otro país?", "cryptoTransactions": "Selección anterior de transacciones de activos digitales", "cryptoBoughtHeld": "Compra o tenencia anterior de activos digitales", "cryptoSoldExchangedSpent": "Venta o intercambio anterior de activos digitales", "cryptoReceivedEarned": "Activos digitales recibidos anteriormente", "cryptoHasCompleteHistory": "Historial de activos digitales anteriormente indicado", "cryptoReceived1099": "Formulario de activos digitales anteriormente indicado", "cryptoPlatformsWallets": "Plataformas anteriormente indicadas", "irs2026Universidad": "Gastos universitarios informados en el cuestionario anterior"};
+let agrV5Historical={},agrV5CommonPrior={},agrV5PreviousNote='',agrSpousePriorV64={};
 function determineTaxYear(prefill){
   const explicit=String(prefill?.taxYear||'').trim();
   const years=[...new Set(String(prefill?.service||'').match(/\b20\d{2}\b/g)||[])];
@@ -698,7 +697,7 @@ function collectHealthEdu2026(a){
 const agrChoiceButtonsV63=new Map();
 function agrChoiceSyncV63(){
   if(!annual2026)return;
-  const keys=['irs2026SeguroFamilia','irs2026Recibio1095A','irs2026EstudiosFamilia','irs2026BecasEducacion','irs2026ComprobanteBeca','irs2026Recibio1098T','irs2026InteresesPrestamoEstudiantil','irs2026Recibio1098E'];
+  const keys=['irs2026AutorizacionLaboralContribuyente','irs2026SSNValidoContribuyente','irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge','irs2026SeguroFamilia','irs2026Recibio1095A','irs2026EstudiosFamilia','irs2026BecasEducacion','irs2026ComprobanteBeca','irs2026Recibio1098T','irs2026InteresesPrestamoEstudiantil','irs2026Recibio1098E'];
   for(const key of keys){
     const control=form.elements[key];if(!control)continue;
     let entry=agrChoiceButtonsV63.get(key);
@@ -748,7 +747,7 @@ function syncAnnual2026(){
   }
   annualFields.forEach(fields=>fields.querySelectorAll('[data-annual-required]').forEach(el=>{el.required=annual2026;}));
   // Technical dependent fields stay available for prior years; preserve their loaded values.
-  const privateDep=/_(temporaryAbsence|residencyStatus|selfSupport|taxpayerSupport|jointReturn|childcare|ssnValidoEmpleo2026|residenciaConUstedEEUU2026)$/;
+  const privateDep=/_(temporaryAbsence|residencyStatus|selfSupport|taxpayerSupport|jointReturn|childcare)$/;
   form.querySelectorAll('[data-dependent] select').forEach(el=>{
     if(privateDep.test(el.name)){
       el.closest('.field')?.classList.toggle('hidden',annual2026);
@@ -759,6 +758,10 @@ function syncAnnual2026(){
   syncCryptoSection();
   syncIncome2026();
   syncHealthEdu2026();
+  const spouseIdentity=document.getElementById('agrSpouseIdentityV64');
+  const married=annual2026&&maritalStatus.value==='married';
+  spouseIdentity.disabled=!married;spouseIdentity.classList.toggle('hidden',!married);
+  spouseIdentity.querySelectorAll('select').forEach(el=>{el.required=married;el.disabled=!married;});
   agrChoiceSyncV63();
 }
 form.addEventListener('change',()=>{syncAnnual2026();updateProgress();});
@@ -775,10 +778,25 @@ function addDependent(d={}){
 
       <div class="grid" style="margin-top:12px">
 
+        ${d.name&&!d.firstName&&!d.lastName?'<div class="field full"><p class="muted">Nombre registrado anteriormente: '+esc(d.name)+'. Confirme sus nombres y apellidos en los campos siguientes.</p></div>':''}
+        <input type="hidden" name="dependent_${i}_name" value="${esc(d.name||'')}">
         <div class="field">
-          <label>Nombre completo</label>
-          <input name="dependent_${i}_name" value="${esc(d.name||'')}">
+          <label>Primer nombre</label>
+          <input name="dependent_${i}_firstName" value="${esc(d.firstName||'')}" required>
         </div>
+        <div class="field">
+          <label>Segundo nombre (si tiene)</label>
+          <input name="dependent_${i}_middleName" value="${esc(d.middleName||'')}" >
+        </div>
+        <div class="field">
+          <label>Primer apellido</label>
+          <input name="dependent_${i}_lastName" value="${esc(d.lastName||'')}" required>
+        </div>
+        <div class="field">
+          <label>Segundo apellido (si tiene)</label>
+          <input name="dependent_${i}_secondLastName" value="${esc(d.secondLastName||'')}" >
+        </div>
+
 
         <div class="field">
           <label>Fecha de nacimiento</label>
@@ -1081,6 +1099,11 @@ function syncCryptoSection(){
 document
   .getElementById('cryptoTransactions')
   ?.addEventListener('change',syncCryptoSection);
+function agrDependentNameV64(i){
+  const read=k=>String(form.elements[`dependent_${i}_${k}`]?.value||'').trim();
+  const firstName=read('firstName'),middleName=read('middleName'),lastName=read('lastName'),secondLastName=read('secondLastName');
+  const old=read('name');return {firstName,middleName,lastName,secondLastName,name:firstName&&lastName?[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' '):old||[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' ')};
+}
 function collectAnswers(){
   const a={};
   const fd=new FormData(form);
@@ -1099,7 +1122,7 @@ function collectAnswers(){
     const i=card.dataset.dependent;
 
     a.dependents.push({
-      name:form.elements[`dependent_${i}_name`]?.value||'',
+      ...agrDependentNameV64(i),
       dob:form.elements[`dependent_${i}_dob`]?.value||'',
       taxId:form.elements[`dependent_${i}_taxId`]?.value||'',
       relationship:form.elements[`dependent_${i}_relationship`]?.value||'',
@@ -1141,15 +1164,20 @@ function collectAnswers(){
     }
     delete a.creditsNone; // 2026 no blanket declaration of no credits from this hidden control.
     collectIncome2026(a);
-    a.irs2026AnioFiscal='2026';a.irs2026Version='1040-2026-v8';
+    a.irs2026AnioFiscal='2026';a.irs2026Version='1040-2026-v9';
   }
   if(!annual2026)collectHealthEdu2026(a);
   a.taxIntakeType='tax-master';
   a.requiresScheduleCReview=selfEmployment.value==='yes';
 
+  a.spouseLastName=[a.spouseFirstLastName,a.spouseSecondLastName].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+  if(annual2026 && maritalStatus.value!=='married')for(const k of ['irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge'])if(Object.prototype.hasOwnProperty.call(agrSpousePriorV64,k))a[k]=agrSpousePriorV64[k];
   return a;
 }
-function fillAnswers(a){Object.entries(a||{}).forEach(([k,v])=>{if(k==='dependents')return;const el=form.elements[k];if(!el)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});dependentsList.innerHTML='';dependentCounter=0;(a?.dependents||[]).forEach(addDependent);if(dependentCount)dependentCount.value=String(dependentCounter);syncConditional();syncBankingSection();syncPersonalChange();syncCreditsNone();syncCryptoSection()}
+function fillAnswers(a){a={...(a||{})};
+  if(!Object.prototype.hasOwnProperty.call(a,'spouseFirstLastName'))a.spouseFirstLastName=String(a.spouseLastName||'');
+  if(a.taxpayerState){const state=form.elements.taxpayerState;const prior=String(a.taxpayerState).trim();const found=[...state.options].find(o=>o.value.toUpperCase()===prior.toUpperCase()||o.textContent.toUpperCase().startsWith(prior.toUpperCase()+' ('));if(found)a.taxpayerState=found.value;else{const opt=document.createElement('option');opt.value=prior;opt.textContent=prior+' (valor anterior: confirme)';state.append(opt);a.taxpayerState=prior;}}
+  Object.entries(a||{}).forEach(([k,v])=>{if(k==='dependents')return;const el=form.elements[k];if(!el)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});dependentsList.innerHTML='';dependentCounter=0;(a?.dependents||[]).forEach(addDependent);if(dependentCount)dependentCount.value=String(dependentCounter);syncConditional();syncBankingSection();syncPersonalChange();syncCreditsNone();syncCryptoSection()}
 function updateProgress(){const req=[...form.querySelectorAll('[required]')].filter(el=>!el.disabled&&!el.closest('.hidden')&&!el.closest('fieldset[disabled]'));const done=req.filter(el=>el.type==='checkbox'?el.checked:String(el.value||'').trim()!=='').length;const pct=req.length?Math.round(done/req.length*100):0;progressBar.style.width=pct+'%';progressText.textContent='Progreso '+pct+'%';return pct}
 form.addEventListener('invalid',e=>{if(annual2026){const d=e.target.closest('details');if(d)d.open=true;}},true);
 form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
@@ -1883,7 +1911,7 @@ form.addEventListener('input',e=>{
   }
 });
 async function save(show=true){
-  if(annual2026&&agr2026PriorSignature&&(agr2026PriorVersion!=='1040-2026-v8'||agr2026AnnualEdited)){
+  if(annual2026&&agr2026PriorSignature&&(agr2026PriorVersion!=='1040-2026-v9'||agr2026AnnualEdited)){
     const sig=document.getElementById('taxSignatureData').value;
     if(!sig||sig===agr2026PriorSignature)throw new Error('Este intake ya tenía una firma. Para actualizar las respuestas, borre la firma anterior y firme de nuevo antes de guardar. La copia anterior no se ha cambiado.');
   }
@@ -1953,6 +1981,7 @@ async function load(){
           agrV5Historical[k]=value;
         }
       }
+      agrSpousePriorV64={};for(const k of ['irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge'])if(Object.prototype.hasOwnProperty.call(intake.answers||{},k))agrSpousePriorV64[k]=intake.answers[k];
       agr2026PriorSignature=String(intake.answers?.taxSignatureData||'');
       agr2026PriorVersion=String(intake.answers?.irs2026Version||'');
       ['taxSignatureData','taxSignatureDate','taxSignatureCertification','certifyInformation'].forEach(key=>{
