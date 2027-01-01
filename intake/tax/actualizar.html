@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AGR Solutions LLC | Tax Master Intake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#172033}.top{background:#071d45;color:#fff;padding:22px 18px}.top-inner{max-width:920px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{font-size:22px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:4px}.wrap{max-width:920px;margin:30px auto;padding:0 16px 60px}.card,details.tax-section{background:#fff;border:1px solid #dce4ef;border-radius:18px;box-shadow:0 6px 22px rgba(9,30,66,.05)}.card{padding:26px;margin-bottom:18px}h1{margin:0 0 8px;color:#071d45;font-size:34px}.gold{color:#c89013;font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}.muted{color:#637083;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #b9c5d4;border-radius:10px;background:#fff;font:inherit;color:#172033}textarea{min-height:100px}button{border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;cursor:pointer}.secondary{background:#edf2f8;color:#071d45}.submit{background:#c89013;color:#111}.notice{border-radius:12px;padding:14px 16px;margin-bottom:16px;background:#edf5ff;border:1px solid #cddff5}.warning{background:#fff8e8;border-color:#efd493}.success{background:#ecf8ef;border-color:#b9dfc1}.error{background:#fff0f0;border-color:#efc3c3}.hidden{display:none!important}.loading{text-align:center;padding:60px 20px;color:#637083}.progress-shell{height:12px;background:#eaf0f7;border-radius:999px;overflow:hidden;margin-top:12px}.progress-bar{height:100%;width:0;background:#d6a020}.progress-text{margin-top:8px;font-size:13px;color:#596579}details.tax-section{margin:18px 0;overflow:hidden}details.tax-section>summary{cursor:pointer;list-style:none;padding:20px 22px;font-weight:700;font-size:18px;color:#071d45;background:#f8fafc}details.tax-section>summary::-webkit-details-marker{display:none}details.tax-section>summary::after{content:"+";float:right;color:#b78b2e;font-size:24px}details.tax-section[open]>summary::after{content:"−"}.tax-body{padding:22px}.module-label{display:inline-block;margin-bottom:12px;padding:4px 9px;border-radius:999px;background:#fff7df;color:#8a6518;font-size:12px;font-weight:700}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;gap:9px;padding:11px;border:1px solid #dce4ef;border-radius:10px;background:#fbfcfe}.check input{width:auto}.repeat-card{border:1px solid #dce4ef;border-radius:12px;padding:16px;margin:12px 0;background:#fbfcfe}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}@media(max-width:700px){.grid,.checkgrid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:28px}}
+.annual-group{border-top:1px solid #dce4ef;padding:18px 0}.annual-group h3{margin:0 0 8px;color:#071d45;font-size:17px}.annual-group .muted{font-size:14px}.annual-conditional{padding:14px;border:1px solid #dce4ef;border-radius:12px;background:#f8fafc}
+</style>
+
+<style id="agrChoiceStylesV63">
+.agr-choice-field{position:relative}
+.agr-choice-native{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;pointer-events:none}
+.agr-choice-group{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 3px}
+.agr-choice-button{min-width:86px;min-height:43px;padding:9px 15px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#102b50;font-size:15px;font-weight:600;cursor:pointer;text-align:center;flex:0 1 auto}
+.agr-choice-button[aria-checked="true"]{background:#102b50;color:#fff;border-color:#102b50;box-shadow:inset 0 -3px #b48a32}
+.agr-choice-button:focus-visible{outline:3px solid #b48a32;outline-offset:2px}
+.agr-choice-button:disabled{opacity:.55;cursor:default}
+.agr-choice-field:focus-within .agr-choice-group{border-radius:9px}
+@media(max-width:520px){.agr-choice-button{min-width:70px;padding:9px 12px;font-size:14px}}
+</style>
+<style id="agrTaxFieldCaseStyle">
+#intakeForm [data-agr-case="upper"]{text-transform:uppercase;}
+#intakeForm [data-agr-case="lower"]{text-transform:lowercase;}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand">AGR SOLUTIONS LLC<small>Formulario privado del cliente</small></div><div>TAX</div></div></header>
+<main class="wrap">
+<div id="loading" class="card loading">Cargando su formulario privado...</div>
+<div id="errorPage" class="card hidden"><div class="gold">AGR Solutions LLC</div><h1>Enlace no disponible</h1><p id="errorMessage" class="muted">No pudimos abrir este formulario.</p></div>
+<div id="formArea" class="hidden">
+<section class="card"><div class="gold">Preparación de impuestos</div><h1 id="taxIntakeTitle">Tax Master Intake</h1><p class="muted">Complete la información solicitada. Puede guardar su progreso y continuar después usando este mismo enlace privado.</p><div class="progress-shell"><div id="progressBar" class="progress-bar"></div></div><div id="progressText" class="progress-text">Progreso 0%</div></section>
+<form id="intakeForm">
+<div id="agrTaxLogo" style="
+  text-align:center;
+  margin:0 0 12px;
+">
+  <img
+    src="/logo-agr.jpeg.jpeg"
+    alt="AGR Solutions LLC"
+    style="
+      display:block;
+      max-width:190px;
+      max-height:85px;
+      width:auto;
+      height:auto;
+      margin:0 auto;
+      object-fit:contain;
+    "
+  >
+</div>
+<section class="card" id="personalChangeGate">
+
+  <div class="gold">ANTES DE COMENZAR</div>
+
+  <h2 style="color:#071d45;margin:8px 0 10px">
+    Actualice su información para este año
+  </h2>
+
+  <p class="muted">
+    Recuperamos los datos personales de su intake anterior. Revise los nombres, fechas, dirección y datos familiares de las primeras tres secciones. Confirme si continúan iguales o edítelos. Responda todas las preguntas del año actual. Por seguridad, los números de identificación, IP PIN y datos bancarios no se precargan.
+  </p>
+
+  <div class="field" style="margin-top:16px">
+    <label>Seleccione una opción:</label>
+
+    <select
+      name="personalInfoChanged"
+      id="personalInfoChanged"
+      required
+    >
+      <option value="">Seleccione</option>
+      <option value="no">No, mi información continúa igual</option>
+      <option value="yes">Sí, necesito actualizar mi información</option>
+    </select>
+  </div>
+
+  <div
+    id="personalNoChangeCertification"
+    class="notice hidden"
+    style="margin-top:16px"
+  >
+    <label class="check">
+      <input
+        type="checkbox"
+        name="personalInfoNoChangeCertification"
+        id="personalInfoNoChangeCertification"
+      >
+
+      Confirmo que revisé los datos personales y familiares precargados y continúan correctos. Responderé las preguntas fiscales del año actual y confirmaré por separado los datos bancarios.
+    </label>
+  </div>
+
+</section>
+<details class="tax-section" id="taxpayerPersonalSection" open><summary>1. Información del contribuyente</summary><div class="tax-body"><span class="module-label">TAXPAYER</span><div class="grid">
+<div class="field full">
+  <div class="notice" style="margin-bottom:4px">
+    <strong>Importante:</strong>
+    antes de completar sus datos, escriba todos sus nombres y apellidos exactamente como aparecen en su tarjeta del Seguro Social, carta de ITIN o documentos oficiales del IRS. No omita, abrevie ni cambie el orden de sus nombres o apellidos.
+  </div>
+</div>
+
+<div class="field">
+  <label>Primer nombre</label>
+  <input name="taxpayerFirstName" required>
+</div>
+
+<div class="field">
+  <label>Segundo nombre (si tiene)</label>
+  <input name="taxpayerMiddleName">
+</div>
+
+<div class="field">
+  <label>Primer apellido</label>
+  <input name="taxpayerLastName" required>
+</div>
+
+<div class="field">
+  <label>Segundo apellido (si tiene)</label>
+  <input name="taxpayerSecondLastName">
+</div>
+
+<div class="field">
+  <label>Fecha de nacimiento</label>
+  <input type="date" name="taxpayerDOB" required>
+</div>
+
+<div class="field">
+  <label>SSN o ITIN</label>
+  <input name="taxpayerTaxId">
+</div>
+<div class="field full"><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="grid"><div class="field"><label for="irs2026AutorizacionLaboralContribuyente">Al presentar la declaración, ¿es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar en EE. UU.?</label><select id="irs2026AutorizacionLaboralContribuyente" name="irs2026AutorizacionLaboralContribuyente" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026SSNValidoContribuyente">¿Tiene un Seguro Social válido para trabajar en EE. UU.?</label><select id="irs2026SSNValidoContribuyente" name="irs2026SSNValidoContribuyente" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div></fieldset></div><div class="field"><label>Ocupación</label><input name="taxpayerOccupation"></div><div class="field"><label>Teléfono</label><input name="taxpayerPhone"></div>
+<div class="field"><label>Email</label><input type="email" name="taxpayerEmail"></div><div class="field"><label>IP PIN del IRS</label><input name="taxpayerIpPin"></div>
+<div class="field full">
+  <label>Dirección / Calle y número</label>
+  <input name="taxpayerAddress" required>
+</div>
+
+<div class="field full">
+  <label>Piso / Apt / Suite</label>
+  <input
+    name="taxpayerUnit"
+    placeholder="Ej. Piso 2, Apt 4B, Suite 205"
+  >
+</div>
+
+<div class="field">
+  <label>Ciudad</label>
+  <input name="taxpayerCity" required>
+</div>
+
+<div class="field">
+  <label>Estado</label>
+  <select name="taxpayerState" id="taxpayerState" required><option value="">Seleccione un estado</option><option value="AL">Alabama (AL)</option><option value="AK">Alaska (AK)</option><option value="AZ">Arizona (AZ)</option><option value="AR">Arkansas (AR)</option><option value="CA">California (CA)</option><option value="CO">Colorado (CO)</option><option value="CT">Connecticut (CT)</option><option value="DE">Delaware (DE)</option><option value="FL">Florida (FL)</option><option value="GA">Georgia (GA)</option><option value="HI">Hawaii (HI)</option><option value="ID">Idaho (ID)</option><option value="IL">Illinois (IL)</option><option value="IN">Indiana (IN)</option><option value="IA">Iowa (IA)</option><option value="KS">Kansas (KS)</option><option value="KY">Kentucky (KY)</option><option value="LA">Louisiana (LA)</option><option value="ME">Maine (ME)</option><option value="MD">Maryland (MD)</option><option value="MA">Massachusetts (MA)</option><option value="MI">Michigan (MI)</option><option value="MN">Minnesota (MN)</option><option value="MS">Mississippi (MS)</option><option value="MO">Missouri (MO)</option><option value="MT">Montana (MT)</option><option value="NE">Nebraska (NE)</option><option value="NV">Nevada (NV)</option><option value="NH">New Hampshire (NH)</option><option value="NJ">New Jersey (NJ)</option><option value="NM">New Mexico (NM)</option><option value="NY">New York (NY)</option><option value="NC">North Carolina (NC)</option><option value="ND">North Dakota (ND)</option><option value="OH">Ohio (OH)</option><option value="OK">Oklahoma (OK)</option><option value="OR">Oregon (OR)</option><option value="PA">Pennsylvania (PA)</option><option value="RI">Rhode Island (RI)</option><option value="SC">South Carolina (SC)</option><option value="SD">South Dakota (SD)</option><option value="TN">Tennessee (TN)</option><option value="TX">Texas (TX)</option><option value="UT">Utah (UT)</option><option value="VT">Vermont (VT)</option><option value="VA">Virginia (VA)</option><option value="WA">Washington (WA)</option><option value="WV">West Virginia (WV)</option><option value="WI">Wisconsin (WI)</option><option value="WY">Wyoming (WY)</option><optgroup label="Distrito y territorios"><option value="DC">District of Columbia (DC)</option><option value="PR">Puerto Rico (PR)</option><option value="GU">Guam (GU)</option><option value="VI">U.S. Virgin Islands (VI)</option><option value="AS">American Samoa (AS)</option><option value="MP">Northern Mariana Islands (MP)</option></optgroup></select>
+</div>
+
+<div class="field">
+  <label>Código postal / ZIP Code</label>
+  <input
+    name="taxpayerZip"
+    required
+    inputmode="numeric"
+    maxlength="10"
+    placeholder="Ej. 06512"
+  >
+</div>
+
+<div class="field full">
+  <div class="notice">
+    <strong>Dirección completa requerida:</strong>
+    incluya calle y número, ciudad, estado y código postal. Complete Piso, Apt o Suite cuando corresponda.
+  </div>
+</div>
+<div class="field"><label>Estado civil al 31 de diciembre</label><select name="maritalStatus" id="maritalStatus"><option value="">Seleccione</option><option value="single">Soltero/a</option><option value="married">Casado/a</option><option value="divorced">Divorciado/a</option><option value="widowed">Viudo/a</option></select></div>
+<div class="field"><label>¿Declaró impuestos el año anterior?</label><select name="filedPriorYear"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+<div class="field"><label>¿Cambió de dirección?</label><select name="addressChanged"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+<div class="field"><label>¿Vivió o trabajó en más de un estado?</label><select name="multiState"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+</div></div></details>
+
+<details class="tax-section hidden" id="spouseSection"><summary>2. Información del cónyuge</summary><div class="tax-body"><span class="module-label">SPOUSE</span><div class="grid">
+<div class="field">
+  <label>Primer nombre</label>
+  <input name="spouseFirstName">
+</div>
+
+<div class="field">
+  <label>Segundo nombre (si tiene)</label>
+  <input name="spouseMiddleName">
+</div>
+
+<div class="field">
+  <label>Primer apellido</label>
+  <input name="spouseFirstLastName">
+</div>
+<div class="field">
+  <label>Segundo apellido (si tiene)</label>
+  <input name="spouseSecondLastName">
+</div>
+<div class="field"><label>Fecha de nacimiento</label><input type="date" name="spouseDOB"></div><div class="field"><label>SSN o ITIN</label><input name="spouseTaxId"></div>
+<div class="field full"><fieldset data-agr-annual-2026 id="agrSpouseIdentityV64" class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="grid"><div class="field"><label for="irs2026AutorizacionLaboralConyuge">Al presentar la declaración, ¿su cónyuge es ciudadano o nacional de EE. UU. o tiene autorización legal para trabajar en EE. UU.?</label><select id="irs2026AutorizacionLaboralConyuge" name="irs2026AutorizacionLaboralConyuge"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026SSNValidoConyuge">¿Su cónyuge tiene un Seguro Social válido para trabajar en EE. UU.?</label><select id="irs2026SSNValidoConyuge" name="irs2026SSNValidoConyuge"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div></fieldset></div><div class="field"><label>Ocupación</label><input name="spouseOccupation"></div><div class="field"><label>IP PIN del IRS</label><input name="spouseIpPin"></div>
+</div><p class="muted">AGR revisará cuál estado civil tributario corresponde.</p></div></details>
+
+<details class="tax-section" id="dependentsSection">
+<summary>3. Hogar y dependientes</summary>
+<div class="tax-body">
+
+<div class="notice">
+<strong>¿A quién debo agregar?</strong><br>
+Añada a sus hijos, familiares u otras personas que usted mantiene económicamente y que cree que podrían calificar como dependientes.
+En muchos casos, un hijo dependiente debe haber vivido con usted por más de la mitad del año y no haber proporcionado más del 50% de su propia manutención.
+También existen reglas relacionadas con la edad, estudios, parentesco, residencia y estado civil.
+<br><br>
+<strong>No se preocupe por decidir si la persona califica.</strong>
+Agregue a cada posible dependiente y AGR Solutions LLC revisará los requisitos antes de preparar su declaración.
+</div>
+
+<div class="field" style="margin-top:18px;max-width:360px">
+  <label>¿Cuántos posibles dependientes desea agregar?</label>
+  <select id="dependentCount">
+    <option value="0">0</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+  </select>
+</div>
+
+<p id="annualDepNotice" class="notice hidden">Confirme los datos de su hogar y dependientes aunque su información personal no haya cambiado. AGR verificará los requisitos fiscales durante la entrevista.</p><div id="dependentsList"></div>
+
+<button type="button" class="secondary" id="addDependentBtn">
++ Agregar otro dependiente
+</button>
+
+<fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:18px 0 0;min-width:0"><div class="grid"><div class="field"><label for="irs2026HogarPrincipalEEUU">¿Vivió principalmente en Estados Unidos durante más de la mitad de 2026?</label><select id="irs2026HogarPrincipalEEUU" name="irs2026HogarPrincipalEEUU" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026DependienteDeOtraPersona">¿Otra persona podría reclamarlo a usted o a su cónyuge como dependiente?</label><select id="irs2026DependienteDeOtraPersona" name="irs2026DependienteDeOtraPersona"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div></div></fieldset></div>
+</details>
+
+<details class="tax-section" id="agrIncomeSection"><summary>4. Ingresos</summary><div class="tax-body"><p class="muted" id="agrLegacyIncomeHint">Marque todo lo que recibió durante el año.</p><div class="checkgrid" id="agrLegacyIncomeGrid">
+<label class="check"><input type="checkbox" name="incomeW2">W-2</label><label class="check"><input type="checkbox" name="income1099NEC">1099-NEC</label>
+<label class="check"><input type="checkbox" name="income1099K">1099-K · Pagos por plataformas</label><label class="check"><input type="checkbox" name="income1099MISC">1099-MISC · Otros pagos</label>
+<label class="check"><input type="checkbox" name="income1099INT">1099-INT · Intereses</label><label class="check"><input type="checkbox" name="income1099DIV">1099-DIV · Dividendos</label>
+<label class="check"><input type="checkbox" name="income1099R">1099-R · Retiro o pensión</label><label class="check"><input type="checkbox" name="incomeSSA1099">SSA-1099 · Seguro Social</label>
+<label class="check"><input type="checkbox" name="incomeUnemployment">Desempleo</label><label class="check"><input type="checkbox" name="incomeInvestments"><span id="agrInvestmentLabel">Inversiones / crypto</span></label>
+<label class="check"><input type="checkbox" name="incomeRental">Propiedad de renta</label><label class="check"><input type="checkbox" name="incomeOther">Otros ingresos, incluso sin formulario</label>
+</div><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><h3 style="margin:0 0 8px">Trabajo e ingresos</h3><p class="muted">Responda según su situación del año. Puede haber sido empleado y haber trabajado por cuenta propia.</p><div class="grid" id="agr2026WorkQuestions"><div class="field"><label for="irs2026FueEmpleado">¿Trabajó como empleado durante 2026?</label><select id="irs2026FueEmpleado" name="irs2026FueEmpleado" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div><h3 style="margin:20px 0 8px">Formularios recibidos</h3><div class="grid"><div class="field"><label for="irs2026RecibioW2">¿Recibió algún formulario W-2?</label><select id="irs2026RecibioW2" name="irs2026RecibioW2" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026Recibio1099NEC">¿Recibió algún formulario 1099-NEC?</label><select id="irs2026Recibio1099NEC" name="irs2026Recibio1099NEC" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026OtrosFormularios">¿Recibió algún otro formulario de ingresos?</label><select id="irs2026OtrosFormularios" name="irs2026OtrosFormularios" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div><div id="agrOtherIncomeForms" class="hidden" style="margin-top:12px"><p class="muted">Si reconoce alguno, márquelo. Si tiene otro, indique solo su nombre.</p><div class="checkgrid" id="agrOtherIncomeFormsGrid"></div><div class="field" style="margin-top:10px"><label for="irs2026OtroFormularioNombre">Otro formulario o nombre que aparece en el documento (opcional)</label><input id="irs2026OtroFormularioNombre" name="irs2026OtroFormularioNombre" maxlength="200" placeholder="Ej. K-1, 1099-G"></div></div><h3 style="margin:20px 0 8px">Otros ingresos</h3><div class="checkgrid" id="agrOtherIncomeKinds"></div><h3 style="margin:20px 0 8px">Vivienda y alquiler</h3><div class="grid"><div class="field"><label for="irs2026CasaPropia">¿Tiene o tuvo casa propia durante 2026?</label><select id="irs2026CasaPropia" name="irs2026CasaPropia" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div class="field"><label for="irs2026TipoRentaVivienda">¿Alquiló a otras personas toda o parte de una casa u otra propiedad durante 2026?</label><select id="irs2026TipoRentaVivienda" name="irs2026TipoRentaVivienda" data-annual-required><option value="">Seleccione</option><option value="no">No</option><option value="part">Sí, una parte de una vivienda</option><option value="whole">Sí, una propiedad completa</option><option value="both">Sí, una parte y también una propiedad completa</option><option value="unknown">No estoy seguro/a</option></select></div></div></fieldset><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:18px 0 0;min-width:0"><div class="grid"><div class="field"><label for="irs2026Propinas">¿Recibió propinas durante 2026?</label><select id="irs2026Propinas" name="irs2026Propinas" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026HorasExtra">¿Recibió pago por horas extra durante 2026?</label><select id="irs2026HorasExtra" name="irs2026HorasExtra" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026ActivosDigitales">¿Vendió, intercambió, utilizó para pagar o recibió como pago o recompensa criptomonedas u otros activos digitales en 2026?</label><select id="irs2026ActivosDigitales" name="irs2026ActivosDigitales" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026Apuestas">¿Recibió premios de apuestas o tuvo pérdidas por apuestas?</label><select id="irs2026Apuestas" name="irs2026Apuestas"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div></div></fieldset></div></details>
+
+<details class="tax-section" id="agrBusinessSection"><summary>5. Trabajo por cuenta propia / Negocio</summary><div class="tax-body"><div class="field full" id="agrSelfEmploymentField"><label>¿Tuvo negocio, trabajó por cuenta propia o recibió ingresos 1099 relacionados con una actividad comercial?</label><select name="hasSelfEmployment" id="hasSelfEmployment"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+<div id="scheduleCBlock" class="hidden" style="margin-top:18px"><div class="notice warning"><strong>Política de AGR Solutions LLC:</strong><br>Para declaraciones que requieren Schedule C, AGR debe realizar o revisar la contabilidad del negocio antes de preparar la declaración.</div>
+<div class="grid"><div class="field"><label>Nombre del negocio</label><input name="businessName"></div><div class="field"><label>EIN</label><input name="businessEIN"></div>
+<div class="field full"><label>Tipo de actividad</label><input name="businessActivity"></div><div class="field"><label>Fecha de inicio</label><input type="date" name="businessStartDate"></div>
+<div class="field"><label>¿AGR ya lleva la contabilidad?</label><select name="agrBookkeeping"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div>
+<div class="field"><label>¿Cuenta bancaria separada?</label><select name="separateBusinessBank"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="mixed">Mezclé gastos personales y del negocio</option></select></div>
+<div class="field"><label>¿Usó apps/plataformas para cobrar?</label><select name="usedPaymentApps"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div></div>
+<div class="notice" style="margin-top:16px"><strong>Documentos requeridos:</strong> estados de cuenta bancarios completos del año, formularios 1099, recibos/facturas disponibles y comprobantes de pagos estimados.</div>
+</div></div></details>
+
+<details class="tax-section"><summary>6. Seguro médico</summary><div class="tax-body"><div id="agrHealthLegacy"><div class="grid"><div class="field"><label>¿Tuvo seguro médico?</label><select name="hadHealthInsurance"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div><div class="field"><label>¿Marketplace / Access Health CT?</label><select name="marketplaceInsurance"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div></div><p class="muted">Si tuvo Marketplace, AGR necesitará el Form 1095-A.</p></div><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:0;min-width:0"><div class="field"><label for="irs2026SeguroFamilia">¿Usted, su cónyuge o sus dependientes tuvieron seguro médico durante 2026?</label><select id="irs2026SeguroFamilia" name="irs2026SeguroFamilia" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div id="agrHealthSources" class="hidden" style="margin-top:14px"><p style="font-weight:700">¿De dónde obtuvieron el seguro médico?</p><p class="muted">Marque todas las opciones que correspondan, aunque hayan cambiado de seguro durante el año.</p><div class="checkgrid"><label class="check"><input type="checkbox" name="agrSeguroTrabajo">Por mi trabajo o el de mi cónyuge</label><label class="check"><input type="checkbox" name="agrSeguroMarketplace">Marketplace (Access Health CT / HealthCare.gov u otro)</label><label class="check"><input type="checkbox" name="agrSeguroMedicaid">HUSKY, Medicaid o CHIP</label><label class="check"><input type="checkbox" name="agrSeguroMedicare">Medicare</label><label class="check"><input type="checkbox" name="agrSeguroPrivado">Seguro privado comprado directamente</label><label class="check"><input type="checkbox" name="agrSeguroOtro">Otro tipo de seguro</label><label class="check"><input type="checkbox" name="agrSeguroDesconocido">No estoy seguro/a</label></div></div><div id="agrHealth1095" class="hidden" style="margin-top:14px"><div class="field"><label for="irs2026Recibio1095A">¿Recibió el formulario 1095-A del seguro Marketplace?</label><select id="irs2026Recibio1095A" name="irs2026Recibio1095A"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><p class="muted">Si tuvo seguro Marketplace, AGR necesitará revisar el 1095-A. HUSKY/Medicaid y el seguro del trabajo no son lo mismo que Marketplace.</p></div></fieldset></div></details>
+
+<details class="tax-section"><summary>7. Educación, gastos y deducciones</summary><div class="tax-body"><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:0 0 18px;min-width:0"><h3 style="margin:0 0 8px">Estudios y becas</h3><div class="field"><label for="irs2026EstudiosFamilia">¿Usted, su cónyuge o sus hijos/dependientes estudiaron en una universidad, college o escuela técnica durante 2026?</label><select id="irs2026EstudiosFamilia" name="irs2026EstudiosFamilia" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div id="agrEducationFollowup" class="hidden" style="margin-top:12px"><div class="grid"><div class="field"><label for="irs2026BecasEducacion">¿Alguno recibió becas, subvenciones o ayuda financiera para sus estudios?</label><select id="irs2026BecasEducacion" name="irs2026BecasEducacion"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div id="agrScholarshipFollowup" class="hidden" style="grid-column:1/-1"><div class="field"><label for="irs2026ComprobanteBeca">¿Tiene una carta, comprobante o documento de la beca?</label><select id="irs2026ComprobanteBeca" name="irs2026ComprobanteBeca"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div><div class="field"><label for="irs2026Recibio1098T">¿Recibieron el formulario 1098-T de la institución educativa?</label><select id="irs2026Recibio1098T" name="irs2026Recibio1098T"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div><p class="muted">Si estudió, informe a AGR aunque no haya recibido becas o el formulario 1098-T.</p></div><div style="margin-top:12px"><div class="field"><label for="irs2026InteresesPrestamoEstudiantil">¿Pagó intereses de algún préstamo estudiantil durante 2026?</label><select id="irs2026InteresesPrestamoEstudiantil" name="irs2026InteresesPrestamoEstudiantil"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div><div id="agrStudentLoanFollowup" class="hidden" style="margin-top:12px"><div class="field"><label for="irs2026Recibio1098E">¿Recibió el formulario 1098-E?</label><select id="irs2026Recibio1098E" name="irs2026Recibio1098E"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a</option></select></div></div></div></fieldset><div class="checkgrid" id="taxCreditsGrid">
+<label class="check"><input type="checkbox" name="education1098T">1098-T</label><label class="check"><input type="checkbox" name="studentLoan1098E">1098-E</label>
+<label class="check"><input type="checkbox" name="childcareExpenses">Daycare / cuidado</label><label class="check"><input type="checkbox" name="retirementContributions">Aportes de retiro</label>
+<label class="check"><input type="checkbox" name="hsa">HSA</label><label class="check"><input type="checkbox" name="homeEnergy">Mejoras de energía</label>
+<label class="check"><input type="checkbox" name="charitableDonations">Donaciones</label><label class="check"><input type="checkbox" name="mortgageInterest">Intereses hipotecarios / 1098</label>
+<label class="check" style="grid-column:1/-1;background:#fffaf0;border-color:#ead39a">
+  <input type="checkbox" name="creditsNone" id="creditsNone">
+  Ninguno de estos créditos o gastos aplica a mi situación
+</label>
+</div><fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:18px 0 0;min-width:0"><div class="grid"><div class="field"><label for="irs2026GastosCuidado">¿Pagó cuidado de niños o dependientes para trabajar o buscar empleo?</label><select id="irs2026GastosCuidado" name="irs2026GastosCuidado" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026Adopcion">¿Tuvo gastos de adopción o finalizó una adopción en 2026?</label><select id="irs2026Adopcion" name="irs2026Adopcion"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026DonacionesEfectivo">¿Hizo donaciones de dinero a organizaciones caritativas durante 2026?</label><select id="irs2026DonacionesEfectivo" name="irs2026DonacionesEfectivo" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026DonacionesBienes">¿Donó bienes o propiedades?</label><select id="irs2026DonacionesBienes" name="irs2026DonacionesBienes"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026PrestamoAuto">¿Pagó intereses en 2026 por un préstamo para comprar un vehículo nuevo de uso personal?</label><select id="irs2026PrestamoAuto" name="irs2026PrestamoAuto" data-annual-required><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026SeguroHipotecario">¿Pagó seguro hipotecario (PMI o MIP)?</label><select id="irs2026SeguroHipotecario" name="irs2026SeguroHipotecario"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026Educador">¿Trabajó en educación y compró materiales para sus clases?</label><select id="irs2026Educador" name="irs2026Educador"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div><div class="field"><label for="irs2026Desastre">¿Tuvo pérdidas por un desastre natural?</label><select id="irs2026Desastre" name="irs2026Desastre"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option></select></div></div></fieldset></div></details>
+
+<details class="tax-section"><summary>8. Pagos estimados / anticipados</summary><div class="tax-body"><div class="field full"><label>¿Realizó pagos estimados de impuestos durante el año?</label><select name="madeEstimatedPayments" id="madeEstimatedPayments"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option></select></div><div id="estimatedPaymentBlock" class="hidden" style="margin-top:16px"><div class="grid"><div class="field"><label>Federal / IRS - monto aproximado</label><input type="number" step="0.01" name="federalEstimatedPayments"></div><div class="field"><label>Estado - monto aproximado</label><input type="number" step="0.01" name="stateEstimatedPayments"></div><div class="field full"><label>Estado(s)</label><input name="estimatedPaymentStates"></div><div class="field full"><label>Notas</label><textarea name="estimatedPaymentNotes"></textarea></div></div></div></div></details>
+
+<details class="tax-section"><summary>9. Otras situaciones del año</summary><div class="tax-body"><div class="checkgrid">
+<label class="check"><input type="checkbox" name="irsLetters">Cartas del IRS/estado</label><label class="check"><input type="checkbox" name="priorTaxDebt">Deuda de años anteriores</label>
+<label class="check"><input type="checkbox" name="soldHome">Vendí casa</label><label class="check"><input type="checkbox" name="boughtHome">Compré casa</label>
+<label class="check"><input type="checkbox" name="foreignAccounts">Cuentas/ingresos fuera de EE.UU.</label><label class="check"><input type="checkbox" name="cryptoTransactions" id="cryptoTransactions">Transacciones de crypto / activos digitales</label>
+</div>
+
+<div id="cryptoDetailsBlock" class="hidden" style="margin-top:18px">
+  <div class="notice warning">
+    <strong>Criptomonedas / Activos digitales</strong><br>
+    Complete estas preguntas para que AGR pueda determinar qué información y documentos necesita revisar.
+  </div>
+
+  <div class="checkgrid">
+    <label class="check">
+      <input type="checkbox" name="cryptoBoughtHeld">
+      ¿Compró o mantuvo criptomonedas o activos digitales durante este año fiscal?
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="cryptoSoldExchangedSpent">
+      ¿Vendió, intercambió o utilizó criptomonedas para pagar bienes o servicios?
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="cryptoReceivedEarned">
+      ¿Recibió criptomonedas por trabajo, minería, staking, recompensas, airdrops u otra actividad?
+    </label>
+
+    <label class="check">
+      <input type="checkbox" name="cryptoHasCompleteHistory">
+      ¿Tiene el historial completo de compras, ventas, intercambios y transferencias?
+    </label>
+
+    <label class="check" style="grid-column:1/-1">
+      <input type="checkbox" name="cryptoReceived1099">
+      ¿Recibió algún Form 1099-DA u otro Form 1099 relacionado con activos digitales?
+    </label>
+  </div>
+
+  <div class="field full" style="margin-top:16px">
+    <label>¿Qué plataformas, exchanges o billeteras utilizó?</label>
+    <textarea
+      name="cryptoPlatformsWallets"
+      placeholder="Ej. Coinbase, Robinhood, Crypto.com, Binance, MetaMask, otra..."
+    ></textarea>
+  </div>
+
+  <div class="notice" style="margin-top:16px">
+    <strong>Documentos que AGR podría solicitar:</strong>
+    Form 1099-DA u otros 1099 relacionados, reportes de las plataformas,
+    historial o CSV de transacciones y estados de cuenta disponibles.
+  </div>
+</div>
+
+<fieldset data-agr-annual-2026 class="hidden" disabled style="border:0;padding:0;margin:18px 0 0;min-width:0"><div class="grid"><div class="field"><label for="irs2026ConyugeFallecido">¿Falleció el contribuyente o su cónyuge durante 2026 o antes de presentar?</label><select id="irs2026ConyugeFallecido" name="irs2026ConyugeFallecido"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div><div class="field"><label for="irs2026VentaTerrenoAgricola">¿Vendió terreno agrícola?</label><select id="irs2026VentaTerrenoAgricola" name="irs2026VentaTerrenoAgricola"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div><div class="field"><label for="irs2026ZonaCombate">¿Hubo servicio militar en zona de combate?</label><select id="irs2026ZonaCombate" name="irs2026ZonaCombate"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div><div class="field"><label for="irs2026TrasladoEspecial">¿Tuvo una mudanza por orden militar o traslado de inteligencia?</label><select id="irs2026TrasladoEspecial" name="irs2026TrasladoEspecial"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div><div class="field"><label for="irs2026CargaEV">¿Instaló un cargador de vehículo eléctrico durante 2026?</label><select id="irs2026CargaEV" name="irs2026CargaEV"><option value="">Seleccione</option><option value="yes">Sí</option><option value="no">No</option><option value="unknown">No estoy seguro/a; revisar con AGR</option><option value="na">No aplica</option></select></div></div></fieldset><div class="field full" style="margin-top:16px"><label>Notas adicionales</label><textarea name="finalNotes"></textarea></div></div></details>
+
+
+
+<details class="tax-section" id="directDepositSection">
+  <summary>10. Información bancaria para depósito directo</summary>
+
+  <div class="tax-body">
+
+    <div class="notice">
+      <strong>Depósito directo del reembolso</strong><br>
+      Complete esta sección únicamente si desea que su reembolso de impuestos sea depositado directamente en una cuenta bancaria.
+      Verifique cuidadosamente los números antes de enviar el formulario.
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+
+      <div class="field full">
+        <label>¿Desea recibir su reembolso por depósito directo?</label>
+
+        <select
+          name="directDepositChoice"
+          id="directDepositChoice"
+          required
+        >
+          <option value="">Seleccione</option>
+          <option value="yes">Sí</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div
+      id="directDepositBankBlock"
+      class="grid hidden"
+      style="margin-top:18px"
+    >
+
+      <div class="field">
+        <label>Nombre del banco</label>
+        <input
+          name="bankName"
+          id="bankName"
+        >
+      </div>
+
+      <div class="field">
+        <label>Nombre del titular de la cuenta</label>
+        <input
+          name="bankAccountHolder"
+          id="bankAccountHolder"
+        >
+      </div>
+
+      <div class="field">
+        <label>Tipo de cuenta</label>
+
+        <select
+          name="bankAccountType"
+          id="bankAccountType"
+        >
+          <option value="">Seleccione</option>
+          <option value="checking">Checking / Corriente</option>
+          <option value="savings">Savings / Ahorros</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Routing Number / Número de ruta</label>
+
+        <input
+          name="bankRoutingNumber"
+          id="bankRoutingNumber"
+          inputmode="numeric"
+          maxlength="9"
+          placeholder="9 dígitos"
+        >
+      </div>
+
+      <div class="field">
+        <label>Account Number / Número de cuenta</label>
+
+        <input
+          name="bankAccountNumber"
+          id="bankAccountNumber"
+          inputmode="numeric"
+          maxlength="17"
+        >
+      </div>
+
+      <div class="field">
+        <label>Confirmar número de cuenta</label>
+
+        <input
+          name="bankAccountNumberConfirm"
+          id="bankAccountNumberConfirm"
+          inputmode="numeric"
+          maxlength="17"
+        >
+      </div>
+
+      <div class="field full">
+        <div class="notice">
+          <strong>Importante:</strong>
+          confirme que el Routing Number y el Account Number sean correctos.
+          Un número incorrecto puede causar retrasos o problemas con el depósito de su reembolso.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</details>
+<details class="tax-section"><summary>11. Confirmación y firma</summary><div class="tax-body"><label class="check"><input type="checkbox" name="certifyInformation" required>Confirmo que la información proporcionada es verdadera y completa según mi conocimiento y que entregaré a AGR Solutions LLC los documentos necesarios.</label></div></details>
+
+<div id="statusBox" class="notice hidden"></div>
+<section class="card" id="taxSignatureSection">
+
+  <div class="gold">CERTIFICACIÓN DEL CLIENTE</div>
+
+  <h2 style="color:#071d45;margin:8px 0 10px">
+    Firma y certificación
+  </h2>
+
+  <p class="muted">
+    Certifico que revisé la información proporcionada en este formulario
+    y que, a mi leal saber y entender, es verdadera, correcta y completa.
+    Autorizo a AGR Solutions LLC a utilizar esta información para la
+    preparación de mi declaración de impuestos.
+  </p>
+
+  <label class="check" style="margin-top:14px">
+    <input
+      type="checkbox"
+      id="taxSignatureCertification"
+      name="taxSignatureCertification"
+      required
+    >
+    Confirmo que la información proporcionada es correcta y deseo firmar este Intake.
+  </label>
+
+  <div style="margin-top:18px">
+    <label style="display:block;font-weight:700;margin-bottom:6px">
+      Firma del contribuyente
+    </label>
+
+    <div style="
+      border:1px solid #b9c7da;
+      border-radius:12px;
+      background:#fff;
+      overflow:hidden;
+    ">
+      <canvas
+        id="taxSignatureCanvas"
+        width="900"
+        height="220"
+        style="
+          display:block;
+          width:100%;
+          height:180px;
+          touch-action:none;
+          cursor:crosshair;
+        "
+      ></canvas>
+    </div>
+
+    <div style="
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top:8px;
+    ">
+      <button
+        type="button"
+        class="secondary"
+        id="clearTaxSignature"
+      >
+        Borrar firma
+      </button>
+
+      <div style="font-size:13px;color:#64748b">
+        Fecha de firma:
+        <strong id="taxSignatureDateLabel">—</strong>
+      </div>
+    </div>
+  </div>
+
+  <input
+    type="hidden"
+    id="taxSignatureData"
+    name="taxSignatureData"
+  >
+
+  <input
+    type="hidden"
+    id="taxSignatureDate"
+    name="taxSignatureDate"
+  >
+
+</section>
+
+<div class="actions card"><button type="button" class="secondary" id="saveBtn">Guardar y continuar después</button>
+<button type="submit" class="submit" id="submitBtn">Enviar a AGR</button></div>
+</form>
+</div>
+</main>
+
+<script>
+(function(){
+const API=(location.hostname==='127.0.0.1'||location.hostname==='localhost')
+  ? ''
+  : 'https://agrsolutionsllc-website-stripe-backend-gabytarc3-8851.vercel.app';
+const token=new URLSearchParams(location.search).get('token')||'';
+const form=document.getElementById('intakeForm'),loading=document.getElementById('loading'),formArea=document.getElementById('formArea'),errorPage=document.getElementById('errorPage'),errorMessage=document.getElementById('errorMessage'),statusBox=document.getElementById('statusBox'),progressBar=document.getElementById('progressBar'),progressText=document.getElementById('progressText'),spouseSection=document.getElementById('spouseSection'),maritalStatus=document.getElementById('maritalStatus'),selfEmployment=document.getElementById('hasSelfEmployment'),scheduleCBlock=document.getElementById('scheduleCBlock'),estimatedSelect=document.getElementById('madeEstimatedPayments'),estimatedBlock=document.getElementById('estimatedPaymentBlock'),dependentsList=document.getElementById('dependentsList');
+/* AGR_TAX_FIELD_CASE_V1 - texto real, no solo apariencia. */
+function agrTaxFieldCase(el){
+  if(!el||!el.name||el.disabled)return '';
+  const tag=String(el.tagName||'').toLowerCase(),type=String(el.type||'').toLowerCase();
+  if(tag==='textarea')return 'upper';
+  if(tag!=='input')return '';
+  if(type==='email'||(type==='text'&&/email|correo/i.test(el.name)))return 'lower';
+  return ['text','search','tel'].includes(type)?'upper':'';
+}
+function agrTaxNormalizeField(el){
+  const mode=agrTaxFieldCase(el);
+  if(!mode)return;
+  el.setAttribute('data-agr-case',mode);
+  el.setAttribute('autocapitalize',mode==='lower'?'none':'characters');
+  if(mode==='lower'){el.setAttribute('autocomplete','email');el.setAttribute('spellcheck','false');}
+  const old=String(el.value??'');
+  const convert=s=>mode==='lower'?s.toLowerCase():s.toUpperCase();
+  const next=convert(old);
+  if(next===old)return;
+  let start=null,end=null,direction='none';
+  try{start=el.selectionStart;end=el.selectionEnd;direction=el.selectionDirection||'none';}catch(_){}
+  el.value=next;
+  if(start!==null&&end!==null&&typeof el.setSelectionRange==='function'){
+    try{el.setSelectionRange(convert(old.slice(0,start)).length,convert(old.slice(0,end)).length,direction);}catch(_){}
+  }
+}
+function agrTaxNormalizeAll(){
+  form.querySelectorAll('input,textarea').forEach(agrTaxNormalizeField);
+}
+for(const event of ['input','change','focusin','focusout','compositionend']){
+  form.addEventListener(event,e=>{
+    if(e.isComposing&&event==='input')return;
+    agrTaxNormalizeField(e.target);
+  },true);
+}
+agrTaxNormalizeAll();
+
+let dependentCounter=0;
+let returningTaxClient=false;
+let intakeTaxYear='', annual2026=false;
+let agr2026PriorSignature='',agr2026PriorVersion='',agr2026AnnualEdited=false;
+const agrV5HistoricalLabels={"irs2026PagoAplicado2025": "Reembolso anterior aplicado a impuestos de 2026 (respuesta histórica)", "irs2026SSNFechaLimite": "¿El SSN válido para empleo fue emitido antes de la fecha límite de la declaración, incluidas extensiones?", "irs2026ResidenciaFiscalConyuge": "¿Necesita revisar una elección para tratar a un cónyuge extranjero no residente o de doble estatus como residente fiscal de EE. UU. todo el año?", "irs2026SeparacionConyugal": "¿Vivió separado de su cónyuge los últimos seis meses de 2026 o estuvo legalmente separado y no convivió al finalizar el año?", "irs2026PersonaCalificadaHOH": "Persona que podría calificar para Head of Household y gastos del hogar que usted pagó", "irs2026Formulario1099DA": "¿Recibió Form 1099-DA u otros reportes de activos digitales?", "irs2026RevisionCreditos": "¿Desea que AGR revise posibles créditos por ingresos del trabajo, hijos, universidad o adopción?", "irs2026BeneficioFederalElegibilidad": "Para esta revisión: ¿usted (o su cónyuge si presenta conjuntamente) es ciudadano, nacional de EE. UU. o extranjero calificado según las reglas federales de beneficios?", "irs2026BeneficioFederalPreferencia": "Si AGR determina que corresponde, ¿desea recibir la parte reembolsable que constituye beneficio público federal?", "irs2026EICPreferencia": "Si reúne los requisitos del EIC, ¿desea que AGR lo evalúe para reclamarlo o desea conversar sobre no reclamarlo?", "irs2026PropinasVoluntarias": "¿Las propinas fueron voluntarias, no cargos obligatorios de servicio?", "irs2026PropinasW2": "Propinas que figuran en W-2, casilla 12 código TP (total, si lo conoce)", "irs2026PropinasOtros": "Propinas informadas fuera del W-2 (si lo conoce)", "irs2026PropinasDetalleFuentes": "Detalle de propinas por empleador o plataforma (cada W-2 / 1099)", "irs2026PropinasNoReportadas": "¿Tuvo propinas que no informó al empleador o que requieren revisar el Formulario 4137?", "irs2026PropinasNegocio": "¿Recibió propinas como trabajador independiente o por medio de su negocio?", "irs2026HorasExtraW2": "Total reportado en W-2, casilla 12 código TT (si lo conoce)", "irs2026HorasExtraDetalleFuentes": "Detalle de overtime por trabajador y empleador o pagador", "irs2026HorasExtraFLSA": "¿Conoce si las horas extra fueron pagadas conforme a la ley federal FLSA (no solo por contrato, fin de semana o política del empleador)?", "irs2026HorasExtraPrima": "¿Cuenta con un desglose de la parte adicional del pago de horas extra, separado del salario ordinario?", "irs2026VIN": "VIN del vehículo (si lo tiene)", "irs2026AutoPrimerUso": "¿Fue usted el primer usuario del vehículo?", "irs2026AutoEnsambladoEEUU": "¿El ensamblaje final fue en EE. UU.?", "irs2026InteresesAuto": "Intereses pagados en 2026, no el pago total del préstamo", "irs2026AutoGarantia": "¿El préstamo está garantizado por el vehículo comprado?", "irs2026AutoUsoMixto": "¿El vehículo también se utilizó para negocio o trabajo por cuenta propia?", "irs2026AutoRefinanciado": "¿Refinanció el préstamo o tuvo más de un vehículo elegible?", "irs2026AutoDetalleAdicional": "Otros vehículos, refinanciamiento o detalles de uso", "irs2026Mayor65": "¿Usted o su cónyuge cumplieron 65 años antes del 2 de enero de 2027?", "irs2026DonacionesDetalle": "Detalle de donaciones monetarias", "irs2026DonacionesDAF": "¿Alguna fue a un fondo administrado por donantes u organización de apoyo?", "irs2026SeguroHipotecarioMonto": "Total de primas de seguro hipotecario pagadas (si lo conoce)", "irs2026SeguroHipotecario1098": "¿Tiene Form 1098 o comprobante del prestamista?", "irs2026ImpuestosLocales": "¿Pagó impuestos sobre propiedad, ventas o ingresos estatales/locales?", "irs2026EducadorDetalle": "Detalle de gastos de educador", "irs2026DesastreDetalle": "Fecha, lugar, tipo de desastre y pérdida no reembolsada", "irs2026ApuestasGanancias": "Ganancias de apuestas (total aproximado)", "irs2026ApuestasPerdidas": "Pérdidas de apuestas documentadas (total aproximado)", "irs2026ApuestasRegistros": "¿Tiene W-2G, estados de cuenta o registro de apuestas?", "irs2026CuidadoDetalle": "Detalle de cuidado de niños/dependientes", "irs2026CuidadoTrabajo": "¿El cuidado permitió que usted y, si corresponde, su cónyuge trabajaran o buscaran empleo?", "irs2026BeneficioCuidadoEmpleador": "¿Recibió beneficios de cuidado del empleador (W-2 casilla 10)?", "irs2026CuidadoBeneficioMonto": "Beneficios de cuidado del empleador W-2 casilla 10 (monto)", "irs2026EducacionSSN": "¿El contribuyente (o uno de los cónyuges en declaración conjunta) y cada estudiante reclamado como dependiente cumplen el requisito de SSN válido para empleo, emitido antes de la fecha límite, incluidas extensiones?", "irs2026EducacionDetalle": "Detalle de cada estudiante", "irs2026EducacionAOTCPrevio": "¿El crédito AOTC ya fue reclamado por el estudiante durante cuatro años fiscales anteriores?", "irs2026EducacionMedioTiempo": "¿El estudiante estuvo matriculado al menos medio tiempo en un programa de credencial/título elegible?", "irs2026AdopcionDetalle": "Detalle de adopción", "irs2026MarketplaceCambios": "¿Cambió el ingreso, hogar o cobertura durante el año, o comparte póliza con otra declaración?", "irs2026MarketplaceAnticipo": "¿Recibió ayuda anticipada del crédito de prima (APTC) en su póliza Marketplace?", "irs2026MarketplaceOtraCobertura": "¿Usted o algún miembro del hogar podía acceder a cobertura del empleador, Medicare, Medicaid u otro seguro durante algún mes?", "irs2026MarketplaceDetalle": "Cambios de cobertura, hogar e ingresos para Form 8962", "irs2026CuentaMenorExistente": "¿Ya existe una cuenta Trump o se recibió aviso de inscripción o aportación federal para algún menor?", "irs2026CuentaMenorDetalle": "Menores para quienes desea revisar la cuenta", "irs2026Ceguera": "¿Usted o su cónyuge cumplen la definición tributaria de ceguera al finalizar 2026?", "irs2026ConyugeDetalla": "Si presenta casado por separado, ¿su cónyuge detallará deducciones?", "irs2026DobleEstatus": "¿Usted o su cónyuge tuvieron doble estatus de residencia fiscal o residencia fuera de EE. UU. durante 2026?", "irs2026HijoNoDependiente": "Si incluye un hijo que califica para HOH o cónyuge sobreviviente pero no será reclamado como dependiente, identifíquelo sin SSN.", "irs2026PagosExConyuge": "¿Hizo pagos estimados federales de 2026 junto con su excónyuge?", "irs2026PagoAplicadoMonto": "Monto aplicado (si lo conoce)", "irs2026RothCatchUp": "¿Realizó aportaciones adicionales catch-up a un plan de jubilación del empleador en 2026, con salarios de ese empleador superiores a $150,000 en 2025?", "irs2026QBIActividad": "Si tuvo un negocio o participación en una actividad empresarial, ¿participó activamente en su operación?", "irs2026IngresosExteriorDetalle": "Tipo de ingreso extranjero, país y documentos disponibles", "irs2026OcupacionPropinas": "¿En qué trabajo o actividad recibió propinas?", "irs2026PropinasDocumentos": "¿Qué comprobantes tiene?", "irs2026EmpleadorHorasExtra": "¿En qué empresa recibió horas extra?", "irs2026HorasExtraComprobantes": "¿Tiene W-2 o comprobantes de pago?", "irs2026FechaCompraAuto": "Fecha de compra (si la conoce)", "irs2026Formulario1098VLI": "¿Tiene un estado de intereses del préstamo?", "irs2026MontoDonaciones": "Total aproximado de donaciones", "irs2026RecibosDonaciones": "¿Tiene comprobantes?", "irs2026MontoCuidado": "¿Cuánto pagó aproximadamente?", "irs2026Formulario1098T": "¿Tiene el formulario 1098-T y comprobantes?", "irs2026Formulario1095A": "¿Tiene todos los formularios 1095-A?", "irs2026EstadoCivilFiscal": "¿Cómo espera declarar sus impuestos?", "irs2026CuentaMenor": "¿Desea información sobre cuentas Trump para menores?", "irs2026CostoHogar": "¿Pagó más de la mitad de los gastos de mantener su hogar?", "irs2026EnergiaAnterior": "¿Tiene créditos de energía de años anteriores o un vehículo limpio contratado antes del 01/10/2025?", "irs2026HogarPrincipalConyuge": "¿Su cónyuge vivió principalmente en EE. UU. más de la mitad de 2026?", "irs2026IngresosExterior": "¿Recibió ingresos del extranjero o pagó impuestos en otro país?", "cryptoTransactions": "Selección anterior de transacciones de activos digitales", "cryptoBoughtHeld": "Compra o tenencia anterior de activos digitales", "cryptoSoldExchangedSpent": "Venta o intercambio anterior de activos digitales", "cryptoReceivedEarned": "Activos digitales recibidos anteriormente", "cryptoHasCompleteHistory": "Historial de activos digitales anteriormente indicado", "cryptoReceived1099": "Formulario de activos digitales anteriormente indicado", "cryptoPlatformsWallets": "Plataformas anteriormente indicadas", "irs2026Universidad": "Gastos universitarios informados en el cuestionario anterior"};
+let agrV5Historical={},agrV5CommonPrior={},agrV5PreviousNote='',agrSpousePriorV64={};
+function determineTaxYear(prefill){
+  const explicit=String(prefill?.taxYear||'').trim();
+  const years=[...new Set(String(prefill?.service||'').match(/\b20\d{2}\b/g)||[])];
+  if(years.length>1 || (explicit && !/^20\d{2}$/.test(explicit)) || (explicit && years.length && explicit!==years[0])) return '';
+  return explicit||years[0]||'';
+}
+const agrIncomeFormKeys=['income1099K','income1099MISC','income1099INT','income1099DIV','income1099R','incomeSSA1099'];
+const agrIncomeTypeKeys=['incomeUnemployment','incomeInvestments','incomeOther'];
+let agrIncomePrior={};
+function syncIncome2026(){
+  if(!annual2026)return;
+  const old=document.getElementById('agrLegacyIncomeGrid');
+  const hint=document.getElementById('agrLegacyIncomeHint');
+  hint.classList.add('hidden');
+  const work=document.getElementById('agr2026WorkQuestions');
+  const field=document.getElementById('agrSelfEmploymentField');
+  if(field.parentElement!==work){work.append(field);field.querySelector('label').textContent='¿Trabajó por cuenta propia o tuvo un negocio durante 2026, aunque no recibiera un 1099?';}
+  selfEmployment.required=true;
+  if(!Array.from(selfEmployment.options).some(o=>o.value==='unknown')){const opt=document.createElement('option');opt.value='unknown';opt.textContent='No estoy seguro/a';selfEmployment.append(opt);}
+  for(const k of agrIncomeFormKeys){const el=form.elements[k];const parent=document.getElementById('agrOtherIncomeFormsGrid');if(el&&el.closest('label').parentElement!==parent)parent.append(el.closest('label'));}
+  for(const k of agrIncomeTypeKeys){const el=form.elements[k];const parent=document.getElementById('agrOtherIncomeKinds');if(el&&el.closest('label').parentElement!==parent)parent.append(el.closest('label'));}
+  old.classList.add('hidden');['incomeW2','income1099NEC','incomeRental'].forEach(k=>{form.elements[k].disabled=true;});
+  const gate=form.elements.irs2026OtrosFormularios.value;
+  const show=gate==='yes'||gate==='unknown';
+  document.getElementById('agrOtherIncomeForms').classList.toggle('hidden',!show);
+  for(const k of [...agrIncomeFormKeys,'irs2026OtroFormularioNombre'])form.elements[k].disabled=!show;
+  // The business panel is shown only when the answer calls for a follow-up; never erase earlier answers here.
+  const business=document.getElementById('agrBusinessSection');
+  const hasBusiness=selfEmployment.value==='yes';business.classList.toggle('hidden',!hasBusiness);
+  for(const summary of form.querySelectorAll('details.tax-section > summary')){if(!summary.dataset.agrOriginalText)summary.dataset.agrOriginalText=summary.textContent;const text=summary.dataset.agrOriginalText;summary.textContent=hasBusiness?text:text.replace(/^([6-9]|10|11)\. /,(_,n)=>(Number(n)-1)+'. ');}
+}
+function collectIncome2026(a){
+  if(!annual2026)return;
+  const aliases=[['incomeW2','irs2026RecibioW2'],['income1099NEC','irs2026Recibio1099NEC'],['incomeRental','irs2026TipoRentaVivienda']];
+  for(const [legacy,key] of aliases){
+    const v=a[key];
+    if(['yes','whole','part','both'].includes(v))a[legacy]=true;
+    else if(v==='no')a[legacy]=false;
+    else if(Object.prototype.hasOwnProperty.call(agrIncomePrior,legacy))a[legacy]=agrIncomePrior[legacy];
+    else delete a[legacy];
+  }
+  if(a.irs2026OtrosFormularios==='no'){
+    for(const k of agrIncomeFormKeys)a[k]=false;
+    delete a.irs2026OtroFormularioNombre;
+  }else if(a.irs2026OtrosFormularios==='unknown'){
+    for(const k of agrIncomeFormKeys)if(a[k]!==true)delete a[k];
+  }else if(a.irs2026OtrosFormularios!=='yes'){
+    for(const k of agrIncomeFormKeys)if(Object.prototype.hasOwnProperty.call(agrIncomePrior,k))a[k]=agrIncomePrior[k];
+    if(Object.prototype.hasOwnProperty.call(agrIncomePrior,'irs2026OtroFormularioNombre'))a.irs2026OtroFormularioNombre=agrIncomePrior.irs2026OtroFormularioNombre;
+  }
+}
+function restoreIncome2026(loaded,stored){
+  if(!annual2026)return;
+  agrIncomePrior={};
+  for(const k of ['incomeW2','income1099NEC','incomeRental',...agrIncomeFormKeys,...agrIncomeTypeKeys,'hasSelfEmployment'])if(!Object.prototype.hasOwnProperty.call(stored,k)&&returningTaxClient)delete loaded[k];
+  for(const k of ['incomeW2','income1099NEC','incomeRental',...agrIncomeFormKeys,'irs2026OtroFormularioNombre'])if(Object.prototype.hasOwnProperty.call(stored,k))agrIncomePrior[k]=stored[k];
+  // Previously checked boxes are explicit positives; an unchecked box is not proof of a negative answer.
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026RecibioW2')&&stored.incomeW2===true)loaded.irs2026RecibioW2='yes';
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026Recibio1099NEC')&&stored.income1099NEC===true)loaded.irs2026Recibio1099NEC='yes';
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026OtrosFormularios')&&agrIncomeFormKeys.some(k=>stored[k]===true))loaded.irs2026OtrosFormularios='yes';
+  // Do not guess whether a rental was partial or whole.
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026TipoRentaVivienda')&&stored.incomeRental===true)loaded.irs2026TipoRentaVivienda='unknown';
+}
+const agrHealthOriginsV62=[["agrSeguroTrabajo", "trabajo"], ["agrSeguroMarketplace", "marketplace"], ["agrSeguroMedicaid", "medicaid"], ["agrSeguroMedicare", "medicare"], ["agrSeguroPrivado", "privado"], ["agrSeguroOtro", "otro"], ["agrSeguroDesconocido", "unknown"]];
+let agrHealthEduPriorV62={};
+function syncHealthEdu2026(){
+  const legacy=document.getElementById('agrHealthLegacy');
+  legacy.classList.toggle('hidden',annual2026);
+  if(!annual2026)return;
+  const coverage=form.elements.irs2026SeguroFamilia,show=coverage.value==='yes'||coverage.value==='unknown';
+  const box=document.getElementById('agrHealthSources');box.classList.toggle('hidden',!show);
+  for(const [k] of agrHealthOriginsV62)form.elements[k].disabled=!show;
+  const selected=agrHealthOriginsV62.filter(([k])=>form.elements[k].checked).map(x=>x[1]);
+  coverage.setCustomValidity(coverage.value==='yes'&&!selected.length?'Seleccione el origen del seguro o marque No estoy seguro/a.':'');
+  const show1095=show&&(selected.includes('marketplace')||selected.includes('unknown')||coverage.value==='unknown');
+  document.getElementById('agrHealth1095').classList.toggle('hidden',!show1095);
+  form.elements.irs2026Recibio1095A.disabled=!show1095;form.elements.irs2026Recibio1095A.required=show1095;
+  // Prior positive responses remain in the CRM's historical answers, not as visible questions after No.
+  const education=form.elements.irs2026EstudiosFamilia.value;
+  const eduShow=education==='yes'||education==='unknown';
+  document.getElementById('agrEducationFollowup').classList.toggle('hidden',!eduShow);
+  for(const k of ['irs2026BecasEducacion','irs2026Recibio1098T']){form.elements[k].disabled=!eduShow;form.elements[k].required=eduShow;}
+  const grantShow=eduShow&&form.elements.irs2026BecasEducacion.value==='yes';
+  document.getElementById('agrScholarshipFollowup').classList.toggle('hidden',!grantShow);
+  form.elements.irs2026ComprobanteBeca.disabled=!grantShow;form.elements.irs2026ComprobanteBeca.required=false;
+  const loans=form.elements.irs2026InteresesPrestamoEstudiantil;
+  loans.required=true;
+  const loanShow=['yes','unknown'].includes(loans.value);
+  document.getElementById('agrStudentLoanFollowup').classList.toggle('hidden',!loanShow);
+  form.elements.irs2026Recibio1098E.disabled=!loanShow;form.elements.irs2026Recibio1098E.required=loanShow;
+}
+function restoreHealthEdu2026(loaded,stored){
+  if(!annual2026)return;
+  agrHealthEduPriorV62={};
+  for(const k of ['hadHealthInsurance','marketplaceInsurance','education1098T','studentLoan1098E','irs2026MarketplaceFamilia','irs2026Recibio1098T','irs2026Recibio1095A','irs2026BecasEducacion','irs2026ComprobanteBeca','irs2026Recibio1098E','irs2026InteresesPrestamoEstudiantil','irs2026OrigenSeguro','irs2026AntecedentesSaludEducacion']){
+    if(Object.prototype.hasOwnProperty.call(stored,k))agrHealthEduPriorV62[k]=stored[k];
+  }
+  for(const [k] of agrHealthOriginsV62)delete loaded[k];
+  if(typeof stored.irs2026OrigenSeguro==='string'){
+    const saved=new Set(stored.irs2026OrigenSeguro.split(','));
+    for(const [key,value] of agrHealthOriginsV62)loaded[key]=saved.has(value);
+  }else{
+    if(stored.irs2026MarketplaceFamilia==='yes'||stored.marketplaceInsurance==='yes')loaded.agrSeguroMarketplace=true;
+  }
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026SeguroFamilia')&&(stored.hadHealthInsurance==='yes'||loaded.agrSeguroMarketplace===true))loaded.irs2026SeguroFamilia='yes';
+  // A previously checked 1098-T/E is an affirmative; unchecked is not evidence of no.
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026Recibio1098T')&&stored.education1098T===true)loaded.irs2026Recibio1098T='yes';
+  if(!Object.prototype.hasOwnProperty.call(stored,'irs2026Recibio1098E')&&stored.studentLoan1098E===true)loaded.irs2026Recibio1098E='yes';
+}
+function collectHealthEdu2026(a){
+  if(!annual2026){for(const [k] of agrHealthOriginsV62)delete a[k];return;}
+  const selected=agrHealthOriginsV62.filter(([k])=>a[k]===true).map(x=>x[1]);
+  for(const [k] of agrHealthOriginsV62)delete a[k];
+  const coverage=a.irs2026SeguroFamilia;
+  if(coverage==='no'){a.irs2026MarketplaceFamilia='no';a.irs2026OrigenSeguro='';delete a.irs2026Recibio1095A;}
+  else if(['yes','unknown'].includes(coverage)){
+    a.irs2026OrigenSeguro=selected.join(',');
+    a.irs2026MarketplaceFamilia=selected.includes('marketplace')||a.irs2026Recibio1095A==='yes'?'yes':(coverage==='yes'&&selected.length&&!selected.includes('unknown')?'no':'unknown');
+  }else{
+    if(Object.prototype.hasOwnProperty.call(agrHealthEduPriorV62,'irs2026MarketplaceFamilia'))a.irs2026MarketplaceFamilia=agrHealthEduPriorV62.irs2026MarketplaceFamilia;
+  }
+  // Don't turn a family-wide answer into an individual coverage claim.
+  if(coverage==='no')a.hadHealthInsurance='no';
+  else if(Object.prototype.hasOwnProperty.call(agrHealthEduPriorV62,'hadHealthInsurance'))a.hadHealthInsurance=agrHealthEduPriorV62.hadHealthInsurance;
+  else delete a.hadHealthInsurance;
+  // The tax CRM document checklist reads legacy values; keep unknown separate from a negative.
+  for(const [key,source] of [['education1098T','irs2026Recibio1098T'],['studentLoan1098E','irs2026Recibio1098E']]){
+    if(a[source]==='yes'||a[source]==='no')a[key]=a[source]==='yes';
+    else if(Object.prototype.hasOwnProperty.call(agrHealthEduPriorV62,key))a[key]=agrHealthEduPriorV62[key];else delete a[key];
+  }
+  if(!a.irs2026EstudiosFamilia||a.irs2026EstudiosFamilia==='unknown')for(const key of ['irs2026Recibio1098T','irs2026BecasEducacion'])if(!Object.prototype.hasOwnProperty.call(a,key)&&Object.prototype.hasOwnProperty.call(agrHealthEduPriorV62,key))a[key]=agrHealthEduPriorV62[key];
+  if((!coverage||coverage==='unknown')&&!Object.prototype.hasOwnProperty.call(a,'irs2026Recibio1095A')&&Object.prototype.hasOwnProperty.call(agrHealthEduPriorV62,'irs2026Recibio1095A'))a.irs2026Recibio1095A=agrHealthEduPriorV62.irs2026Recibio1095A;
+  const archive={irs2026Recibio1095A:'Recepción anterior del 1095-A',irs2026OrigenSeguro:'Origen anterior del seguro',irs2026BecasEducacion:'Beca anterior',irs2026ComprobanteBeca:'Constancia anterior de beca',irs2026Recibio1098T:'Recepción anterior del 1098-T',irs2026Recibio1098E:'Recepción anterior del 1098-E'};
+  const previous=String(agrHealthEduPriorV62.irs2026AntecedentesSaludEducacion||'');
+  const parts=previous?previous.split(' · '):[];
+  for(const [k,label] of Object.entries(archive)){
+    const v=agrHealthEduPriorV62[k];
+    if(v!=null&&String(v).trim()!==''&&(!Object.prototype.hasOwnProperty.call(a,k)||a[k]!==v)){
+      const formatted=({yes:'Sí',no:'No',unknown:'No estoy seguro/a'})[v]||String(v);const note=label+': '+formatted+' (histórico; revisar si corresponde)';
+      if(!parts.includes(note))parts.push(note);
+    }
+  }
+  if(parts.length)a.irs2026AntecedentesSaludEducacion=parts.join(' · ');
+}
+const agrChoiceButtonsV63=new Map();
+function agrChoiceSyncV63(){
+  if(!annual2026)return;
+  const keys=['irs2026AutorizacionLaboralContribuyente','irs2026SSNValidoContribuyente','irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge','irs2026SeguroFamilia','irs2026Recibio1095A','irs2026EstudiosFamilia','irs2026BecasEducacion','irs2026ComprobanteBeca','irs2026Recibio1098T','irs2026InteresesPrestamoEstudiantil','irs2026Recibio1098E'];
+  for(const key of keys){
+    const control=form.elements[key];if(!control)continue;
+    let entry=agrChoiceButtonsV63.get(key);
+    if(!entry){
+      const field=control.closest('.field');if(!field)continue;
+      field.classList.add('agr-choice-field');
+      const label=field.querySelector('label');if(label&&!label.id)label.id=key+'-agr-label';
+      const group=document.createElement('div');group.className='agr-choice-group';group.setAttribute('role','radiogroup');if(label)group.setAttribute('aria-labelledby',label.id);
+      const buttons=[];
+      const choose=(button)=>{
+        if(control.disabled)return;
+        if(control.value!==button.dataset.value){
+          control.value=button.dataset.value;
+          agr2026AnnualEdited=true;
+          if(document.getElementById('taxSignatureData').value){document.getElementById('clearTaxSignature').click();showStatus('Se modificaron respuestas fiscales. Firme de nuevo antes de enviar el intake.','notice');}
+          control.dispatchEvent(new Event('input',{bubbles:true}));control.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        agrChoiceSyncV63();
+      };
+      for(const [value,title] of [['yes','Sí'],['no','No'],['unknown','No estoy seguro/a']]){
+        const b=document.createElement('button');b.type='button';b.className='agr-choice-button';b.textContent=title;b.dataset.value=value;b.setAttribute('role','radio');b.setAttribute('aria-checked','false');
+        b.addEventListener('click',()=>choose(b));
+        b.addEventListener('keydown',ev=>{
+          const delta=['ArrowRight','ArrowDown'].includes(ev.key)?1:['ArrowLeft','ArrowUp'].includes(ev.key)?-1:0;
+          if(delta){ev.preventDefault();const n=buttons[(buttons.indexOf(b)+delta+buttons.length)%buttons.length];choose(n);n.focus();}
+        });
+        buttons.push(b);group.append(b);
+      }
+      control.classList.add('agr-choice-native');control.tabIndex=-1;control.setAttribute('aria-hidden','true');field.append(group);
+      control.addEventListener('invalid',()=>{if(!control.disabled){group.setAttribute('aria-invalid','true');const visible=buttons.find(b=>b.dataset.value===control.value)||buttons[0];visible?.focus();}});
+      entry={group,buttons};agrChoiceButtonsV63.set(key,entry);
+    }
+    const {group,buttons}=entry;group.setAttribute('aria-required',String(control.required));
+    group.setAttribute('aria-invalid',String(!control.disabled&&!control.validity.valid&&control.value!==''));
+    for(const [i,b] of buttons.entries()){const chosen=control.value===b.dataset.value;b.setAttribute('aria-checked',String(chosen));b.disabled=control.disabled;b.tabIndex=(chosen||(!control.value&&i===0))&&!control.disabled?0:-1;}
+  }
+}
+function syncAnnual2026(){
+  const annualFields=[...form.querySelectorAll('[data-agr-annual-2026]')];
+  document.getElementById('annualDepNotice').classList.toggle('hidden',!annual2026);
+  annualFields.forEach(fields=>{fields.disabled=!annual2026;fields.classList.toggle('hidden',!annual2026);});
+  // In 2026 the dedicated questions below replace these duplicate controls.
+  for(const key of ['marketplaceInsurance','hadHealthInsurance','education1098T','studentLoan1098E','childcareExpenses','charitableDonations','creditsNone','cryptoTransactions']){
+    const c=form.elements[key];if(!c)continue;
+    c.closest(['marketplaceInsurance','hadHealthInsurance'].includes(key)?'.field':'label')?.classList.toggle('hidden',annual2026);
+    c.disabled=annual2026;
+  }
+  annualFields.forEach(fields=>fields.querySelectorAll('[data-annual-required]').forEach(el=>{el.required=annual2026;}));
+  // Technical dependent fields stay available for prior years; preserve their loaded values.
+  const privateDep=/_(temporaryAbsence|residencyStatus|selfSupport|taxpayerSupport|jointReturn|childcare)$/;
+  form.querySelectorAll('[data-dependent] select').forEach(el=>{
+    if(privateDep.test(el.name)){
+      el.closest('.field')?.classList.toggle('hidden',annual2026);
+      el.disabled=annual2026;el.required=false;
+    }
+  });
+  const investments=document.getElementById('agrInvestmentLabel');if(investments)investments.textContent=annual2026?'Inversiones (acciones, fondos u otras)':'Inversiones / crypto';
+  syncCryptoSection();
+  syncIncome2026();
+  syncHealthEdu2026();
+  const spouseIdentity=document.getElementById('agrSpouseIdentityV64');
+  const married=annual2026&&maritalStatus.value==='married';
+  spouseIdentity.disabled=!married;spouseIdentity.classList.toggle('hidden',!married);
+  spouseIdentity.querySelectorAll('select').forEach(el=>{el.required=married;el.disabled=!married;});
+  agrChoiceSyncV63();
+}
+form.addEventListener('change',()=>{syncAnnual2026();updateProgress();});
+
+const dependentCount=document.getElementById('dependentCount');
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function addDependent(d={}){
+  dependentCounter++;
+  const i=dependentCounter;
+
+  dependentsList.insertAdjacentHTML('beforeend',`
+    <div class="repeat-card" data-dependent="${i}">
+      <strong>Dependiente ${i}</strong>
+
+      <div class="grid" style="margin-top:12px">
+
+        ${d.name&&!d.firstName&&!d.lastName?'<div class="field full"><p class="muted">Nombre registrado anteriormente: '+esc(d.name)+'. Confirme sus nombres y apellidos en los campos siguientes.</p></div>':''}
+        <input type="hidden" name="dependent_${i}_name" value="${esc(d.name||'')}">
+        <div class="field">
+          <label>Primer nombre</label>
+          <input name="dependent_${i}_firstName" value="${esc(d.firstName||'')}" required>
+        </div>
+        <div class="field">
+          <label>Segundo nombre (si tiene)</label>
+          <input name="dependent_${i}_middleName" value="${esc(d.middleName||'')}" >
+        </div>
+        <div class="field">
+          <label>Primer apellido</label>
+          <input name="dependent_${i}_lastName" value="${esc(d.lastName||'')}" required>
+        </div>
+        <div class="field">
+          <label>Segundo apellido (si tiene)</label>
+          <input name="dependent_${i}_secondLastName" value="${esc(d.secondLastName||'')}" >
+        </div>
+
+
+        <div class="field">
+          <label>Fecha de nacimiento</label>
+          <input type="date" name="dependent_${i}_dob" value="${esc(d.dob||'')}">
+        </div>
+
+        <div class="field">
+          <label>SSN o ITIN</label>
+          <input name="dependent_${i}_taxId" value="${esc(d.taxId||'')}">
+        </div>
+
+        <div class="field">
+          <label>Relación con usted</label>
+          <input name="dependent_${i}_relationship"
+                 placeholder="Ej. hijo, hija, madre, hermano"
+                 value="${esc(d.relationship||'')}">
+        </div>
+
+        <div class="field">
+          <label>¿Cuántos meses vivió con usted durante el año?</label>
+          <input type="number" min="0" max="12"
+                 name="dependent_${i}_months"
+                 value="${esc(d.months||'')}">
+        </div>
+
+        <div class="field">
+          <label>¿Vivió en Estados Unidos durante el año?</label>
+          <select name="dependent_${i}_livedUS">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.livedUS==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.livedUS==='no'?'selected':''}>No</option>
+            <option value="part" ${d.livedUS==='part'?'selected':''}>Solo parte del año</option>
+          </select>
+        </div>
+
+        ${annual2026 ? `<div class="field"><label>¿Vivió CON USTED en EE. UU. durante más de la mitad de 2026?</label><select data-annual-dependent name="dependent_${i}_residenciaConUstedEEUU2026"><option value="">Seleccione</option><option value="yes" ${d.residenciaConUstedEEUU2026==='yes'?'selected':''}>Sí</option><option value="no" ${d.residenciaConUstedEEUU2026==='no'?'selected':''}>No</option><option value="unknown" ${d.residenciaConUstedEEUU2026==='unknown'?'selected':''}>No estoy seguro/a</option></select></div>
+<div class="field"><label>¿Tiene SSN válido para empleo? (AGR verificará el documento)</label><select data-annual-dependent name="dependent_${i}_ssnValidoEmpleo2026"><option value="">Seleccione</option><option value="yes" ${d.ssnValidoEmpleo2026==='yes'?'selected':''}>Sí</option><option value="no" ${d.ssnValidoEmpleo2026==='no'?'selected':''}>No / tiene ITIN u otro número</option><option value="unknown" ${d.ssnValidoEmpleo2026==='unknown'?'selected':''}>No estoy seguro/a</option></select></div>` : ''}
+        <div class="field">
+          <label>Si estuvo separado de usted, ¿fue por escuela, enfermedad, vacaciones u otra ausencia temporal?</label>
+          <select name="dependent_${i}_temporaryAbsence">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.temporaryAbsence==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.temporaryAbsence==='no'?'selected':''}>No</option>
+            <option value="na" ${d.temporaryAbsence==='na'?'selected':''}>No aplica</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Es ciudadano, U.S. National o residente de EE.UU., Canadá o México?</label>
+          <select name="dependent_${i}_residencyStatus">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.residencyStatus==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.residencyStatus==='no'?'selected':''}>No</option>
+            <option value="unknown" ${d.residencyStatus==='unknown'?'selected':''}>No estoy seguro/a</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Era estudiante de tiempo completo?</label>
+          <select name="dependent_${i}_fullTimeStudent">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.fullTimeStudent==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.fullTimeStudent==='no'?'selected':''}>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Tiene una discapacidad permanente y total?</label>
+          <select name="dependent_${i}_disabled">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.disabled==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.disabled==='no'?'selected':''}>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Esta persona pagó más de la mitad de su propia manutención?</label>
+          <select name="dependent_${i}_selfSupport">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.selfSupport==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.selfSupport==='no'?'selected':''}>No</option>
+            <option value="unknown" ${d.selfSupport==='unknown'?'selected':''}>No estoy seguro/a</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Usted pagó más de la mitad de la manutención de esta persona?</label>
+          <select name="dependent_${i}_taxpayerSupport">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.taxpayerSupport==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.taxpayerSupport==='no'?'selected':''}>No</option>
+            <option value="unknown" ${d.taxpayerSupport==='unknown'?'selected':''}>No estoy seguro/a</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Está casado/a?</label>
+          <select name="dependent_${i}_married">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.married==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.married==='no'?'selected':''}>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Si está casado/a, ¿presentó o presentará declaración conjunta con su cónyuge?</label>
+          <select name="dependent_${i}_jointReturn">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.jointReturn==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.jointReturn==='no'?'selected':''}>No</option>
+            <option value="na" ${d.jointReturn==='na'?'selected':''}>No aplica</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Otra persona podría reclamarlo como dependiente?</label>
+          <select name="dependent_${i}_otherClaimant">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.otherClaimant==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.otherClaimant==='no'?'selected':''}>No</option>
+            <option value="unknown" ${d.otherClaimant==='unknown'?'selected':''}>No estoy seguro/a</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>¿Tuvo gastos de daycare o cuidado para esta persona?</label>
+          <select name="dependent_${i}_childcare">
+            <option value="">Seleccione</option>
+            <option value="yes" ${d.childcare==='yes'?'selected':''}>Sí</option>
+            <option value="no" ${d.childcare==='no'?'selected':''}>No</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Información adicional sobre este posible dependiente</label>
+          <textarea name="dependent_${i}_notes">${esc(d.notes||'')}</textarea>
+        </div>
+
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+
+<button type="button"
+        class="submit"
+        data-save-dependent="${i}">
+Guardar dependiente
+</button>
+
+<button type="button"
+        class="secondary"
+        data-remove-dependent="${i}">
+Eliminar
+</button>
+
+</div>
+    </div>
+  `);
+
+  bindRemovers();
+  syncAnnual2026();
+  agrTaxNormalizeAll();
+}
+function bindRemovers(){
+
+document.querySelectorAll('[data-remove-dependent]').forEach(b=>{
+  b.onclick=()=>{
+    b.closest('.repeat-card').remove();
+    updateProgress();
+  };
+});
+
+document.querySelectorAll('[data-save-dependent]').forEach(b=>{
+  b.onclick=async()=>{
+    const original=b.textContent;
+
+    try{
+      b.disabled=true;
+      b.textContent='Guardando...';
+
+      await save(false);
+
+      b.textContent='✓ Guardado';
+
+      setTimeout(()=>{
+        b.textContent=original;
+        b.disabled=false;
+      },1500);
+
+    }catch(e){
+      b.textContent='Error al guardar';
+      b.disabled=false;
+      showStatus(e.message||'No se pudo guardar el dependiente.','error');
+    }
+  };
+});
+
+}
+function setDependentCount(target){
+  target=Math.max(0,Number(target)||0);
+
+  while(dependentCounter<target){
+    addDependent();
+  }
+
+  while(dependentCounter>target){
+    const last=dependentsList.querySelector('[data-dependent="'+dependentCounter+'"]');
+    if(last) last.remove();
+    dependentCounter--;
+  }
+
+  if(dependentCount){
+    dependentCount.value=String(dependentCounter);
+  }
+
+  updateProgress();
+}
+
+dependentCount?.addEventListener('change',()=>{
+  const target=Number(dependentCount.value||0);
+
+  if(target<dependentCounter){
+    const ok=confirm(
+      'Va a reducir la cantidad de dependientes. Los datos de los últimos dependientes serán eliminados. ¿Desea continuar?'
+    );
+
+    if(!ok){
+      dependentCount.value=String(dependentCounter);
+      return;
+    }
+  }
+
+  setDependentCount(target);
+});
+
+document.getElementById('addDependentBtn').onclick=()=>{
+  addDependent();
+  if(dependentCount){
+    dependentCount.value=String(dependentCounter);
+  }
+  updateProgress();
+};
+function syncConditional(){
+  spouseSection.classList.toggle('hidden',maritalStatus.value!=='married');
+  scheduleCBlock.classList.toggle('hidden',selfEmployment.value!=='yes');
+  estimatedBlock.classList.toggle('hidden',estimatedSelect.value!=='yes');
+}
+
+
+[maritalStatus,selfEmployment,estimatedSelect].forEach(x=>x.addEventListener('change',syncConditional));
+
+function syncCreditsNone(){
+  const grid=document.getElementById('taxCreditsGrid');
+  const none=document.getElementById('creditsNone');
+
+  if(!grid || !none) return;
+  if(annual2026){none.checked=false;return;}
+
+  const others=[
+    ...grid.querySelectorAll(
+      'input[type="checkbox"]:not(#creditsNone)'
+    )
+  ];
+
+  if(none.checked){
+    others.forEach(cb=>{
+      cb.checked=false;
+    });
+  }
+}
+
+document
+  .getElementById('creditsNone')
+  ?.addEventListener('change',syncCreditsNone);
+
+document
+  .querySelectorAll(
+    '#taxCreditsGrid input[type="checkbox"]:not(#creditsNone)'
+  )
+  .forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      if(cb.checked){
+        const none=document.getElementById('creditsNone');
+        if(none) none.checked=false;
+      }
+    });
+  });
+
+function syncCryptoSection(){
+  const crypto=document.getElementById('cryptoTransactions');
+  const block=document.getElementById('cryptoDetailsBlock');
+
+  if(!crypto || !block) return;
+
+  block.classList.toggle(
+    'hidden',
+    annual2026||!crypto.checked
+  );
+  block.querySelectorAll("input,textarea,select").forEach(el=>{el.disabled=annual2026;});
+}
+
+document
+  .getElementById('cryptoTransactions')
+  ?.addEventListener('change',syncCryptoSection);
+function agrDependentNameV64(i){
+  const read=k=>String(form.elements[`dependent_${i}_${k}`]?.value||'').trim();
+  const firstName=read('firstName'),middleName=read('middleName'),lastName=read('lastName'),secondLastName=read('secondLastName');
+  const old=read('name');return {firstName,middleName,lastName,secondLastName,name:firstName&&lastName?[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' '):old||[firstName,middleName,lastName,secondLastName].filter(Boolean).join(' ')};
+}
+function collectAnswers(){
+  agrTaxNormalizeAll();
+  const a={};
+  const fd=new FormData(form);
+
+  for(const [k,v] of fd.entries()){
+    a[k]=v;
+  }
+
+  form.querySelectorAll('input[type="checkbox"]').forEach(el=>{
+    if(!annual2026||!el.disabled)a[el.name]=el.checked;
+  });
+
+  a.dependents=[];
+
+  dependentsList.querySelectorAll('[data-dependent]').forEach(card=>{
+    const i=card.dataset.dependent;
+
+    a.dependents.push({
+      ...agrDependentNameV64(i),
+      dob:form.elements[`dependent_${i}_dob`]?.value||'',
+      taxId:form.elements[`dependent_${i}_taxId`]?.value||'',
+      relationship:form.elements[`dependent_${i}_relationship`]?.value||'',
+      months:form.elements[`dependent_${i}_months`]?.value||'',
+      livedUS:form.elements[`dependent_${i}_livedUS`]?.value||'',
+      temporaryAbsence:form.elements[`dependent_${i}_temporaryAbsence`]?.value||'',
+      residencyStatus:form.elements[`dependent_${i}_residencyStatus`]?.value||'',
+      fullTimeStudent:form.elements[`dependent_${i}_fullTimeStudent`]?.value||'',
+      disabled:form.elements[`dependent_${i}_disabled`]?.value||'',
+      selfSupport:form.elements[`dependent_${i}_selfSupport`]?.value||'',
+      taxpayerSupport:form.elements[`dependent_${i}_taxpayerSupport`]?.value||'',
+      married:form.elements[`dependent_${i}_married`]?.value||'',
+      jointReturn:form.elements[`dependent_${i}_jointReturn`]?.value||'',
+      otherClaimant:form.elements[`dependent_${i}_otherClaimant`]?.value||'',
+      childcare:form.elements[`dependent_${i}_childcare`]?.value||'',
+      notes:form.elements[`dependent_${i}_notes`]?.value||'',
+      ...(annual2026?{residenciaConUstedEEUU2026:form.elements[`dependent_${i}_residenciaConUstedEEUU2026`]?.value||'',ssnValidoEmpleo2026:form.elements[`dependent_${i}_ssnValidoEmpleo2026`]?.value||''}:{})
+    });
+  });
+
+  if(annual2026){
+    for(const [k,v] of Object.entries(agrV5Historical))a[k]=v;
+    if(Object.keys(agrV5Historical).length)a.irs2026AntecedentesV5='Respuestas técnicas de una versión anterior; pendientes de verificar por AGR: '+Object.keys(agrV5Historical).map(k=>agrV5HistoricalLabels[k]).join(' · ');
+    collectHealthEdu2026(a);
+    const aliases=[['marketplaceInsurance','irs2026MarketplaceFamilia',false],['childcareExpenses','irs2026GastosCuidado',true],['charitableDonations','irs2026DonacionesEfectivo',true]];
+    for(const [legacy,source,checkbox] of aliases){
+      const value=a[source];
+      if(value==='yes'||value==='no')a[legacy]=checkbox?value==='yes':value;
+      else if(Object.prototype.hasOwnProperty.call(agrV5CommonPrior,legacy))a[legacy]=agrV5CommonPrior[legacy];
+      else delete a[legacy];
+    }
+    if(Object.prototype.hasOwnProperty.call(agrV5CommonPrior,'creditsNone')){
+      a.irs2026AntecedentesV5=(a.irs2026AntecedentesV5?a.irs2026AntecedentesV5+' · ':'')+'Selección anterior de ninguno de estos créditos: '+(agrV5CommonPrior.creditsNone?'Sí':'No')+' (histórica)';
+    }
+    if(agrV5PreviousNote){
+      const prior=agrV5PreviousNote.split(' · ').find(x=>x.startsWith('Selección anterior de ninguno de estos créditos:'));
+      if(!a.irs2026AntecedentesV5)a.irs2026AntecedentesV5=agrV5PreviousNote;
+      else if(prior&&!a.irs2026AntecedentesV5.includes(prior))a.irs2026AntecedentesV5+=' · '+prior;
+    }
+    delete a.creditsNone; // 2026 no blanket declaration of no credits from this hidden control.
+    collectIncome2026(a);
+    a.irs2026AnioFiscal='2026';a.irs2026Version='1040-2026-v10';
+  }
+  if(!annual2026)collectHealthEdu2026(a);
+  if(returningTaxClient){a.agrTaxRenewalV1='yes';if(maritalStatus.value&&maritalStatus.value!=='married'){for(const k of Object.keys(a))if(/^spouse|^irs2026(AutorizacionLaboral|SSNValido)Conyuge/.test(k))a[k]='';for(const k of ['spouseFirstName','spouseMiddleName','spouseFirstLastName','spouseSecondLastName','spouseLastName','spouseDOB'])a[k]='';}}
+  a.taxIntakeType='tax-master';
+  a.requiresScheduleCReview=selfEmployment.value==='yes';
+
+  if(!returningTaxClient||!maritalStatus.value||maritalStatus.value==='married')a.spouseLastName=[a.spouseFirstLastName,a.spouseSecondLastName].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+  if(annual2026 && maritalStatus.value!=='married')for(const k of ['irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge'])if(Object.prototype.hasOwnProperty.call(agrSpousePriorV64,k))a[k]=agrSpousePriorV64[k];
+  return a;
+}
+function fillAnswers(a){a={...(a||{})};
+  if(!Object.prototype.hasOwnProperty.call(a,'spouseFirstLastName'))a.spouseFirstLastName=String(a.spouseLastName||'');
+  if(a.taxpayerState){const state=form.elements.taxpayerState;const prior=String(a.taxpayerState).trim();const found=[...state.options].find(o=>o.value.toUpperCase()===prior.toUpperCase()||o.textContent.toUpperCase().startsWith(prior.toUpperCase()+' ('));if(found)a.taxpayerState=found.value;else{const opt=document.createElement('option');opt.value=prior;opt.textContent=prior+' (valor anterior: confirme)';state.append(opt);a.taxpayerState=prior;}}
+  Object.entries(a||{}).forEach(([k,v])=>{if(k==='dependents')return;const el=form.elements[k];if(!el)return;if(el.type==='checkbox')el.checked=!!v;else el.value=v??''});dependentsList.innerHTML='';dependentCounter=0;(a?.dependents||[]).forEach(addDependent);if(dependentCount)dependentCount.value=String(dependentCounter);syncConditional();syncBankingSection();syncPersonalChange();syncCreditsNone();syncCryptoSection()}
+function updateProgress(){const req=[...form.querySelectorAll('[required]')].filter(el=>!el.disabled&&!el.closest('.hidden')&&!el.closest('fieldset[disabled]'));const done=req.filter(el=>el.type==='checkbox'?el.checked:String(el.value||'').trim()!=='').length;const pct=req.length?Math.round(done/req.length*100):0;progressBar.style.width=pct+'%';progressText.textContent='Progreso '+pct+'%';return pct}
+form.addEventListener('invalid',e=>{if(annual2026){const d=e.target.closest('details');if(d)d.open=true;}},true);
+form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
+ form.addEventListener('input',e=>{
+   if(!returningTaxClient||!e.isTrusted)return;
+   if(e.target.id!=='dependentCount'&&!/^(taxpayer(FirstName|MiddleName|LastName|SecondLastName|DOB|Phone|Email|Address|Unit|City|State|Zip)|spouse(FirstName|MiddleName|FirstLastName|SecondLastName|DOB)|dependent_\d+_(firstName|middleName|lastName|secondLastName|dob|relationship))$/.test(e.target.name||''))return;
+   const choice=form.elements.personalInfoChanged;
+   if(choice.value==='no'){choice.value='yes';syncPersonalChange();}
+ });
+function showStatus(m,t=''){statusBox.className='notice '+t;statusBox.textContent=m;statusBox.classList.remove('hidden')}
+
+function syncBankingSection(){
+
+  const choice=
+    document.getElementById(
+      'directDepositChoice'
+    );
+
+  const block=
+    document.getElementById(
+      'directDepositBankBlock'
+    );
+
+  if(!choice || !block){
+    return;
+  }
+
+  const bankFields=[
+    document.getElementById('bankName'),
+    document.getElementById('bankAccountHolder'),
+    document.getElementById('bankAccountType'),
+    document.getElementById('bankRoutingNumber'),
+    document.getElementById('bankAccountNumber'),
+    document.getElementById('bankAccountNumberConfirm')
+  ].filter(Boolean);
+
+  const enabled=
+    choice.value==='yes';
+
+  block.classList.toggle(
+    'hidden',
+    !enabled
+  );
+
+  bankFields.forEach(el=>{
+    el.required=enabled;
+  });
+
+}
+
+
+function validateBanking(){
+
+  const choice=
+    document.getElementById(
+      'directDepositChoice'
+    );
+
+  if(
+    !choice ||
+    choice.value!=='yes'
+  ){
+    return true;
+  }
+
+  const routing=
+    String(
+      document.getElementById(
+        'bankRoutingNumber'
+      )?.value||''
+    )
+      .replace(/\D/g,'');
+
+  const account=
+    String(
+      document.getElementById(
+        'bankAccountNumber'
+      )?.value||''
+    )
+      .replace(/\D/g,'');
+
+  const confirmation=
+    String(
+      document.getElementById(
+        'bankAccountNumberConfirm'
+      )?.value||''
+    )
+      .replace(/\D/g,'');
+
+
+  if(routing.length!==9){
+
+    showStatus(
+      'El Routing Number debe contener exactamente 9 dígitos.',
+      'error'
+    );
+
+    document
+      .getElementById(
+        'bankRoutingNumber'
+      )
+      ?.focus();
+
+    return false;
+  }
+
+
+  if(
+    account.length<4 ||
+    account.length>17
+  ){
+
+    showStatus(
+      'Revise el número de cuenta bancaria.',
+      'error'
+    );
+
+    document
+      .getElementById(
+        'bankAccountNumber'
+      )
+      ?.focus();
+
+    return false;
+  }
+
+
+  if(account!==confirmation){
+
+    showStatus(
+      'Los números de cuenta bancaria no coinciden.',
+      'error'
+    );
+
+    document
+      .getElementById(
+        'bankAccountNumberConfirm'
+      )
+      ?.focus();
+
+    return false;
+  }
+
+  return true;
+
+}
+
+
+document.addEventListener(
+  'change',
+  e=>{
+
+    if(
+      e.target?.id===
+      'directDepositChoice'
+    ){
+      syncBankingSection();
+      updateProgress();
+    }
+
+  }
+);
+
+// AGR_TAX_RENEWAL_PAGE_V1 — only dedicated returning-client route.
+function syncPersonalChange(){
+  const selector=document.getElementById('personalInfoChanged');
+  const gate=document.getElementById('personalChangeGate');
+  const cert=document.getElementById('personalInfoNoChangeCertification');
+  const certBox=document.getElementById('personalNoChangeCertification');
+  if(!selector||!gate||!cert||!certBox)return;
+  gate.classList.toggle('hidden',!returningTaxClient);
+  selector.required=returningTaxClient;
+  if(!returningTaxClient)selector.value='yes';
+  const unchanged=returningTaxClient&&selector.value==='no';
+  certBox.classList.toggle('hidden',!unchanged);
+  cert.required=unchanged;
+  if(!unchanged)cert.checked=false;
+  // Never hide annual or banking sections just because personal facts did not change.
+  for(const id of ['taxpayerPersonalSection','dependentsSection','directDepositSection'])document.getElementById(id)?.classList.remove('hidden');
+  syncConditional();
+  if(returningTaxClient){maritalStatus.required=true;const bank=form.elements.directDepositChoice;if(bank)bank.required=true;}
+  syncBankingSection();
+  syncAnnual2026();
+  updateProgress();
+}
+
+document.addEventListener(
+  'change',
+  e=>{
+
+    if(
+      e.target?.id===
+      'personalInfoChanged'
+    ){
+      syncPersonalChange();
+    }
+
+  }
+);
+
+function configureDobValidation(){
+
+  const today=
+    new Date()
+      .toISOString()
+      .slice(0,10);
+
+  document
+    .querySelectorAll(
+      'input[type="date"]'
+    )
+    .forEach(input=>{
+
+      const name=
+        String(
+          input.name||''
+        ).toLowerCase();
+
+      const field=
+        String(
+          input.dataset?.field||''
+        ).toLowerCase();
+
+      const isDob=
+        name.includes('dob') ||
+        name.includes('birth') ||
+        field==='dob';
+
+      if(!isDob){
+        return;
+      }
+
+      input.max=today;
+
+      input.addEventListener(
+        'change',
+        ()=>{
+
+          if(
+            input.value &&
+            input.value>today
+          ){
+            input.setCustomValidity(
+              'La fecha de nacimiento no puede ser futura.'
+            );
+          }else{
+            input.setCustomValidity('');
+          }
+
+        }
+      );
+
+    });
+
+}
+
+
+document.addEventListener(
+  'DOMContentLoaded',
+  configureDobValidation
+);
+
+function setupTaxSignature(){
+
+  const canvas=
+    document.getElementById(
+      'taxSignatureCanvas'
+    );
+
+  const clearBtn=
+    document.getElementById(
+      'clearTaxSignature'
+    );
+
+  const dataInput=
+    document.getElementById(
+      'taxSignatureData'
+    );
+
+  const dateInput=
+    document.getElementById(
+      'taxSignatureDate'
+    );
+
+  const dateLabel=
+    document.getElementById(
+      'taxSignatureDateLabel'
+    );
+
+  if(
+    !canvas ||
+    !dataInput ||
+    !dateInput
+  ){
+    return;
+  }
+
+  const ctx=
+    canvas.getContext('2d');
+
+  ctx.lineWidth=3;
+  ctx.lineCap='round';
+  ctx.lineJoin='round';
+  ctx.strokeStyle='#0b2148';
+
+  let drawing=false;
+  let hasSignature=false;
+
+
+  const pointFromEvent=(event)=>{
+
+    const rect=
+      canvas.getBoundingClientRect();
+
+    const source=
+      event.touches
+        ? event.touches[0]
+        : event;
+
+    return {
+      x:
+        (source.clientX-rect.left)*
+        (canvas.width/rect.width),
+
+      y:
+        (source.clientY-rect.top)*
+        (canvas.height/rect.height)
+    };
+
+  };
+
+
+  const begin=(event)=>{
+
+    event.preventDefault();
+
+    drawing=true;
+
+    const p=
+      pointFromEvent(event);
+
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+
+  };
+
+
+  const move=(event)=>{
+
+    if(!drawing){
+      return;
+    }
+
+    event.preventDefault();
+
+    const p=
+      pointFromEvent(event);
+
+    ctx.lineTo(p.x,p.y);
+    ctx.stroke();
+
+    hasSignature=true;
+
+  };
+
+
+  const end=(event)=>{
+
+    if(event){
+      event.preventDefault();
+    }
+
+    if(!drawing){
+      return;
+    }
+
+    drawing=false;
+
+    if(hasSignature){
+
+      dataInput.value=
+        canvas.toDataURL('image/png');
+
+      if(!dateInput.value){
+
+        const now=
+          new Date();
+
+        dateInput.value=
+          now.toISOString();
+
+      }
+
+      if(dateLabel){
+
+        dateLabel.textContent=
+          new Date(
+            dateInput.value
+          ).toLocaleString(
+            'en-US'
+          );
+
+      }
+
+    }
+
+  };
+
+
+  canvas.addEventListener(
+    'mousedown',
+    begin
+  );
+
+  canvas.addEventListener(
+    'mousemove',
+    move
+  );
+
+  window.addEventListener(
+    'mouseup',
+    end
+  );
+
+
+  canvas.addEventListener(
+    'touchstart',
+    begin,
+    {passive:false}
+  );
+
+  canvas.addEventListener(
+    'touchmove',
+    move,
+    {passive:false}
+  );
+
+  canvas.addEventListener(
+    'touchend',
+    end,
+    {passive:false}
+  );
+
+
+  if(clearBtn){
+
+    clearBtn.addEventListener(
+      'click',
+      ()=>{
+
+        ctx.clearRect(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        hasSignature=false;
+
+        dataInput.value='';
+        dateInput.value='';
+
+        if(dateLabel){
+          dateLabel.textContent='—';
+        }
+
+      }
+    );
+
+  }
+
+
+  if(dataInput.value){
+
+    const img=
+      new Image();
+
+    img.onload=()=>{
+
+      ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      ctx.drawImage(
+        img,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      hasSignature=true;
+
+    };
+
+    img.src=
+      dataInput.value;
+
+  }
+
+
+  if(
+    dateInput.value &&
+    dateLabel
+  ){
+
+    dateLabel.textContent=
+      new Date(
+        dateInput.value
+      ).toLocaleString(
+        'en-US'
+      );
+
+  }
+
+
+  window.taxSignatureIsValid=()=>{
+
+    if(
+      !dataInput.value &&
+      hasSignature
+    ){
+
+      dataInput.value=
+        canvas.toDataURL('image/png');
+
+    }
+
+    return !!dataInput.value;
+
+  };
+
+}
+form.addEventListener('input',e=>{
+  if(!annual2026||!e.isTrusted||!e.target.name||/^(taxSignature|certifyInformation)/.test(e.target.name))return;
+  agr2026AnnualEdited=true;
+  if(document.getElementById('taxSignatureData').value){
+    document.getElementById('clearTaxSignature').click();
+    showStatus('Se modificaron respuestas fiscales. Firme de nuevo antes de enviar el intake.','notice');
+  }
+});
+async function save(show=true){
+  agrTaxNormalizeAll();
+  if(annual2026&&agr2026PriorSignature&&(agr2026PriorVersion!=='1040-2026-v10'||agr2026AnnualEdited)){
+    const sig=document.getElementById('taxSignatureData').value;
+    if(!sig||sig===agr2026PriorSignature)throw new Error('Este intake ya tenía una firma. Para actualizar las respuestas, borre la firma anterior y firme de nuevo antes de guardar. La copia anterior no se ha cambiado.');
+  }
+  const r=await fetch(API+'/api/intake-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,answers:collectAnswers(),progress:updateProgress()})});if(!r.ok)throw new Error('No se pudo guardar el formulario.');if(show)showStatus('Información guardada correctamente.','success')}
+document.getElementById('saveBtn').onclick=async()=>{try{await save(true)}catch(e){showStatus(e.message,'error')}};
+form.addEventListener('submit',async e=>{
+    if(
+      typeof window.taxSignatureIsValid==='function' &&
+      !window.taxSignatureIsValid()
+    ){
+      e.preventDefault();
+      alert('Debe firmar el Intake antes de enviarlo.');
+      document
+        .getElementById('taxSignatureSection')
+        ?.scrollIntoView({
+          behavior:'smooth',
+          block:'center'
+        });
+      return;
+    }
+e.preventDefault();syncAnnual2026();if(annual2026){const invalid=form.querySelector('[data-agr-annual-2026] :invalid:not(fieldset)');if(invalid){const section=invalid.closest('details');if(section)section.open=true;invalid.reportValidity();return;}}if(!form.reportValidity())return;if(!validateBanking())return;const b=document.getElementById('submitBtn');b.disabled=true;b.textContent='Enviando...';try{await save(false);const r=await fetch(API+'/api/intake-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});if(!r.ok)throw new Error('No se pudo enviar el formulario.');showStatus(selfEmployment.value==='yes'?'Formulario enviado. AGR revisará la contabilidad antes de preparar Schedule C.':'Formulario enviado correctamente a AGR Solutions LLC.','success')}catch(e){showStatus(e.message,'error')}finally{b.disabled=false;b.textContent='Enviar a AGR'}});
+async function load(){
+  if(!token){
+    loading.classList.add('hidden');
+    errorPage.classList.remove('hidden');
+    errorMessage.textContent='Este enlace no contiene un token válido.';
+    return;
+  }
+
+  try{
+    const r=await fetch(
+      API+'/api/intake-get?token='+encodeURIComponent(token)
+    );
+
+    if(!r.ok){
+      throw new Error('No pudimos abrir este formulario.');
+    }
+
+    const data=await r.json();
+    const intake=data.intake||data;
+    if(intake.prefill?.agrTaxRenewalV1!=='yes'||!/^20\d{2}$/.test(String(intake.prefill?.carriedFromTaxYear||'')))throw Error('Este enlace no corresponde a una actualización anual. Utilice el enlace original recibido de AGR.');
+
+    const loadedAnswers={
+      ...(intake.prefill||{}),
+      ...(intake.answers||{})
+    };
+
+    returningTaxClient=
+      !!String(
+        intake?.prefill?.carriedFromTaxYear||''
+      ).trim();
+
+    const storedChoice=intake.answers?.personalInfoChanged;
+    loadedAnswers.personalInfoChanged=['yes','no'].includes(storedChoice)?storedChoice:'';
+    intakeTaxYear=determineTaxYear(intake.prefill||{});
+    annual2026=intakeTaxYear==='2026';
+    document.getElementById('taxIntakeTitle').textContent=intakeTaxYear?'Tax Master Intake · Año fiscal '+intakeTaxYear:'Tax Master Intake';
+    if(annual2026){
+      // Never carry annual answers forward from the prefill of another year.
+      Object.keys(loadedAnswers).filter(key=>key.startsWith('irs2026') && !Object.prototype.hasOwnProperty.call(intake.answers||{},key)).forEach(key=>delete loadedAnswers[key]);
+    }
+    if(annual2026){
+      agrV5Historical={};agrV5CommonPrior={};agrV5PreviousNote=String(intake.answers?.irs2026AntecedentesV5||'');
+      for(const key of ['marketplaceInsurance','education1098T','childcareExpenses','charitableDonations','creditsNone']){
+        if(Object.prototype.hasOwnProperty.call(intake.answers||{},key))agrV5CommonPrior[key]=intake.answers[key];
+      }
+      for(const [k,label] of Object.entries(agrV5HistoricalLabels)){
+        const value=intake.answers?.[k];
+        if((typeof value==='string'||typeof value==='number'||typeof value==='boolean')&&String(value).trim()!==''){
+          agrV5Historical[k]=value;
+        }
+      }
+      agrSpousePriorV64={};for(const k of ['irs2026AutorizacionLaboralConyuge','irs2026SSNValidoConyuge'])if(Object.prototype.hasOwnProperty.call(intake.answers||{},k))agrSpousePriorV64[k]=intake.answers[k];
+      agr2026PriorSignature=String(intake.answers?.taxSignatureData||'');
+      agr2026PriorVersion=String(intake.answers?.irs2026Version||'');
+      ['taxSignatureData','taxSignatureDate','taxSignatureCertification','certifyInformation'].forEach(key=>{
+        if(!Object.prototype.hasOwnProperty.call(intake.answers||{},key))delete loadedAnswers[key];
+      });
+    }
+    if(annual2026&&!Array.isArray(intake.answers?.dependents)&&Array.isArray(loadedAnswers.dependents)){
+      loadedAnswers.dependents=loadedAnswers.dependents.map(dependent=>{const copy={...dependent};for(const key of ['temporaryAbsence','residencyStatus','selfSupport','taxpayerSupport','jointReturn','childcare','ssnValidoEmpleo2026','residenciaConUstedEEUU2026'])delete copy[key];return copy;});
+    }
+    restoreIncome2026(loadedAnswers,intake.answers||{});
+    restoreHealthEdu2026(loadedAnswers,intake.answers||{});
+    syncIncome2026();
+    fillAnswers(loadedAnswers);
+    syncAnnual2026();
+    agrTaxNormalizeAll();
+
+    loading.classList.add('hidden');
+    formArea.classList.remove('hidden');
+    updateProgress();
+
+  }catch(e){
+    loading.classList.add('hidden');
+    errorPage.classList.remove('hidden');
+    errorMessage.textContent=e.message;
+  }
+}
+async function getCurrentTaxIntakeId(){
+  const r=await fetch(API+'/api/intake-get?token='+encodeURIComponent(token));
+
+  if(!r.ok){
+    throw new Error('No se pudo verificar el expediente.');
+  }
+
+  const data=await r.json();
+  const intake=data.intake||data;
+
+  if(!intake?.id){
+    throw new Error('No se pudo identificar el expediente.');
+  }
+
+  return intake.id;
+}
+
+function cleanUploadFileName(name){
+  return String(name||'document.pdf')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-zA-Z0-9._-]/g,'_')
+    .replace(/_+/g,'_')
+    .replace(/^\.+/,'')
+    .slice(0,120);
+}
+
+
+
+
+
+syncConditional();
+syncPersonalChange();
+load();
+setupTaxSignature();
+})();
+</script>
+
+</body>
+</html>
+
+
