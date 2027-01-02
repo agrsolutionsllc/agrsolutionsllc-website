@@ -58,15 +58,15 @@
   <div class="gold">ANTES DE COMENZAR</div>
 
   <h2 style="color:#071d45;margin:8px 0 10px">
-    Actualice su información para este año
+    Actualice su información · Año fiscal <span id="agrRenewalFiscalYearV3"></span>
   </h2>
 
   <p class="muted">
-    Recuperamos los datos personales de su intake anterior. Revise los nombres, fechas, dirección y datos familiares de las primeras tres secciones. Confirme si continúan iguales o edítelos. Responda todas las preguntas del año actual. Por seguridad, los números de identificación, IP PIN y datos bancarios no se precargan.
+    Revise los datos personales y familiares recuperados. Si siguen correctos, confírmelos sin volver a escribirlos; si algo cambió, edite únicamente ese dato. Responda las preguntas fiscales del año indicado. Los números de identificación y de cuenta anteriores no se muestran en este enlace; podrá confirmar su reutilización y AGR los verificará en su expediente. El IP PIN se confirma nuevamente cada año.
   </p>
 
   <div class="field" style="margin-top:16px">
-    <label>Seleccione una opción:</label>
+    <label>¿Cambió su información personal o familiar?</label>
 
     <select
       name="personalInfoChanged"
@@ -91,10 +91,15 @@
         id="personalInfoNoChangeCertification"
       >
 
-      Confirmo que revisé los datos personales y familiares precargados y continúan correctos. Responderé las preguntas fiscales del año actual y confirmaré por separado los datos bancarios.
+      Confirmo que revisé los datos personales y familiares precargados y continúan correctos. Responderé las preguntas fiscales del año indicado y confirmaré por separado los datos bancarios.
     </label>
   </div>
 
+  <div class="field hidden" id="agrRenewalIdsBlockV3" style="margin-top:16px">
+    <label for="agrRenewalIdsV3">SSN / ITIN del contribuyente y familiares</label>
+    <select name="agrRenewalIdsV3" id="agrRenewalIdsV3"><option value="">Seleccione</option><option value="same">Confirmo los números ya registrados de las mismas personas</option><option value="update">Necesito ingresar o actualizar números</option></select>
+    <p class="muted">Si alguna persona es nueva o cambió su número, escríbalo en el campo correspondiente. AGR verificará los números anteriores; si no están registrados, se los solicitará de forma segura.</p>
+  </div>
 </section>
 <details class="tax-section" id="taxpayerPersonalSection" open><summary>1. Información del contribuyente</summary><div class="tax-body"><span class="module-label">TAXPAYER</span><div class="grid">
 <div class="field full">
@@ -361,6 +366,11 @@ Agregue a cada posible dependiente y AGR Solutions LLC revisará los requisitos 
 
     </div>
 
+    <div class="field hidden" id="agrRenewalBankBlockV3" style="margin-top:16px">
+      <label for="agrRenewalBankV3">Cuenta bancaria para este año fiscal</label>
+      <select name="agrRenewalBankV3" id="agrRenewalBankV3"><option value="">Seleccione</option><option value="same">Confirmo que deseo usar la misma cuenta registrada y que sigue activa</option><option value="update">Ingresar o actualizar la cuenta bancaria</option></select>
+      <p class="muted">AGR verificará la cuenta del intake anterior. Si no consta completa, deberá confirmar los datos de forma segura antes de presentar.</p>
+    </div>
     <div
       id="directDepositBankBlock"
       class="grid hidden"
@@ -584,6 +594,7 @@ agrTaxNormalizeAll();
 
 let dependentCounter=0;
 let returningTaxClient=false;
+let agrRenewalChoicesV3=false;
 let intakeTaxYear='', annual2026=false;
 let agr2026PriorSignature='',agr2026PriorVersion='',agr2026AnnualEdited=false;
 const agrV5HistoricalLabels={"irs2026PagoAplicado2025": "Reembolso anterior aplicado a impuestos de 2026 (respuesta histórica)", "irs2026SSNFechaLimite": "¿El SSN válido para empleo fue emitido antes de la fecha límite de la declaración, incluidas extensiones?", "irs2026ResidenciaFiscalConyuge": "¿Necesita revisar una elección para tratar a un cónyuge extranjero no residente o de doble estatus como residente fiscal de EE. UU. todo el año?", "irs2026SeparacionConyugal": "¿Vivió separado de su cónyuge los últimos seis meses de 2026 o estuvo legalmente separado y no convivió al finalizar el año?", "irs2026PersonaCalificadaHOH": "Persona que podría calificar para Head of Household y gastos del hogar que usted pagó", "irs2026Formulario1099DA": "¿Recibió Form 1099-DA u otros reportes de activos digitales?", "irs2026RevisionCreditos": "¿Desea que AGR revise posibles créditos por ingresos del trabajo, hijos, universidad o adopción?", "irs2026BeneficioFederalElegibilidad": "Para esta revisión: ¿usted (o su cónyuge si presenta conjuntamente) es ciudadano, nacional de EE. UU. o extranjero calificado según las reglas federales de beneficios?", "irs2026BeneficioFederalPreferencia": "Si AGR determina que corresponde, ¿desea recibir la parte reembolsable que constituye beneficio público federal?", "irs2026EICPreferencia": "Si reúne los requisitos del EIC, ¿desea que AGR lo evalúe para reclamarlo o desea conversar sobre no reclamarlo?", "irs2026PropinasVoluntarias": "¿Las propinas fueron voluntarias, no cargos obligatorios de servicio?", "irs2026PropinasW2": "Propinas que figuran en W-2, casilla 12 código TP (total, si lo conoce)", "irs2026PropinasOtros": "Propinas informadas fuera del W-2 (si lo conoce)", "irs2026PropinasDetalleFuentes": "Detalle de propinas por empleador o plataforma (cada W-2 / 1099)", "irs2026PropinasNoReportadas": "¿Tuvo propinas que no informó al empleador o que requieren revisar el Formulario 4137?", "irs2026PropinasNegocio": "¿Recibió propinas como trabajador independiente o por medio de su negocio?", "irs2026HorasExtraW2": "Total reportado en W-2, casilla 12 código TT (si lo conoce)", "irs2026HorasExtraDetalleFuentes": "Detalle de overtime por trabajador y empleador o pagador", "irs2026HorasExtraFLSA": "¿Conoce si las horas extra fueron pagadas conforme a la ley federal FLSA (no solo por contrato, fin de semana o política del empleador)?", "irs2026HorasExtraPrima": "¿Cuenta con un desglose de la parte adicional del pago de horas extra, separado del salario ordinario?", "irs2026VIN": "VIN del vehículo (si lo tiene)", "irs2026AutoPrimerUso": "¿Fue usted el primer usuario del vehículo?", "irs2026AutoEnsambladoEEUU": "¿El ensamblaje final fue en EE. UU.?", "irs2026InteresesAuto": "Intereses pagados en 2026, no el pago total del préstamo", "irs2026AutoGarantia": "¿El préstamo está garantizado por el vehículo comprado?", "irs2026AutoUsoMixto": "¿El vehículo también se utilizó para negocio o trabajo por cuenta propia?", "irs2026AutoRefinanciado": "¿Refinanció el préstamo o tuvo más de un vehículo elegible?", "irs2026AutoDetalleAdicional": "Otros vehículos, refinanciamiento o detalles de uso", "irs2026Mayor65": "¿Usted o su cónyuge cumplieron 65 años antes del 2 de enero de 2027?", "irs2026DonacionesDetalle": "Detalle de donaciones monetarias", "irs2026DonacionesDAF": "¿Alguna fue a un fondo administrado por donantes u organización de apoyo?", "irs2026SeguroHipotecarioMonto": "Total de primas de seguro hipotecario pagadas (si lo conoce)", "irs2026SeguroHipotecario1098": "¿Tiene Form 1098 o comprobante del prestamista?", "irs2026ImpuestosLocales": "¿Pagó impuestos sobre propiedad, ventas o ingresos estatales/locales?", "irs2026EducadorDetalle": "Detalle de gastos de educador", "irs2026DesastreDetalle": "Fecha, lugar, tipo de desastre y pérdida no reembolsada", "irs2026ApuestasGanancias": "Ganancias de apuestas (total aproximado)", "irs2026ApuestasPerdidas": "Pérdidas de apuestas documentadas (total aproximado)", "irs2026ApuestasRegistros": "¿Tiene W-2G, estados de cuenta o registro de apuestas?", "irs2026CuidadoDetalle": "Detalle de cuidado de niños/dependientes", "irs2026CuidadoTrabajo": "¿El cuidado permitió que usted y, si corresponde, su cónyuge trabajaran o buscaran empleo?", "irs2026BeneficioCuidadoEmpleador": "¿Recibió beneficios de cuidado del empleador (W-2 casilla 10)?", "irs2026CuidadoBeneficioMonto": "Beneficios de cuidado del empleador W-2 casilla 10 (monto)", "irs2026EducacionSSN": "¿El contribuyente (o uno de los cónyuges en declaración conjunta) y cada estudiante reclamado como dependiente cumplen el requisito de SSN válido para empleo, emitido antes de la fecha límite, incluidas extensiones?", "irs2026EducacionDetalle": "Detalle de cada estudiante", "irs2026EducacionAOTCPrevio": "¿El crédito AOTC ya fue reclamado por el estudiante durante cuatro años fiscales anteriores?", "irs2026EducacionMedioTiempo": "¿El estudiante estuvo matriculado al menos medio tiempo en un programa de credencial/título elegible?", "irs2026AdopcionDetalle": "Detalle de adopción", "irs2026MarketplaceCambios": "¿Cambió el ingreso, hogar o cobertura durante el año, o comparte póliza con otra declaración?", "irs2026MarketplaceAnticipo": "¿Recibió ayuda anticipada del crédito de prima (APTC) en su póliza Marketplace?", "irs2026MarketplaceOtraCobertura": "¿Usted o algún miembro del hogar podía acceder a cobertura del empleador, Medicare, Medicaid u otro seguro durante algún mes?", "irs2026MarketplaceDetalle": "Cambios de cobertura, hogar e ingresos para Form 8962", "irs2026CuentaMenorExistente": "¿Ya existe una cuenta Trump o se recibió aviso de inscripción o aportación federal para algún menor?", "irs2026CuentaMenorDetalle": "Menores para quienes desea revisar la cuenta", "irs2026Ceguera": "¿Usted o su cónyuge cumplen la definición tributaria de ceguera al finalizar 2026?", "irs2026ConyugeDetalla": "Si presenta casado por separado, ¿su cónyuge detallará deducciones?", "irs2026DobleEstatus": "¿Usted o su cónyuge tuvieron doble estatus de residencia fiscal o residencia fuera de EE. UU. durante 2026?", "irs2026HijoNoDependiente": "Si incluye un hijo que califica para HOH o cónyuge sobreviviente pero no será reclamado como dependiente, identifíquelo sin SSN.", "irs2026PagosExConyuge": "¿Hizo pagos estimados federales de 2026 junto con su excónyuge?", "irs2026PagoAplicadoMonto": "Monto aplicado (si lo conoce)", "irs2026RothCatchUp": "¿Realizó aportaciones adicionales catch-up a un plan de jubilación del empleador en 2026, con salarios de ese empleador superiores a $150,000 en 2025?", "irs2026QBIActividad": "Si tuvo un negocio o participación en una actividad empresarial, ¿participó activamente en su operación?", "irs2026IngresosExteriorDetalle": "Tipo de ingreso extranjero, país y documentos disponibles", "irs2026OcupacionPropinas": "¿En qué trabajo o actividad recibió propinas?", "irs2026PropinasDocumentos": "¿Qué comprobantes tiene?", "irs2026EmpleadorHorasExtra": "¿En qué empresa recibió horas extra?", "irs2026HorasExtraComprobantes": "¿Tiene W-2 o comprobantes de pago?", "irs2026FechaCompraAuto": "Fecha de compra (si la conoce)", "irs2026Formulario1098VLI": "¿Tiene un estado de intereses del préstamo?", "irs2026MontoDonaciones": "Total aproximado de donaciones", "irs2026RecibosDonaciones": "¿Tiene comprobantes?", "irs2026MontoCuidado": "¿Cuánto pagó aproximadamente?", "irs2026Formulario1098T": "¿Tiene el formulario 1098-T y comprobantes?", "irs2026Formulario1095A": "¿Tiene todos los formularios 1095-A?", "irs2026EstadoCivilFiscal": "¿Cómo espera declarar sus impuestos?", "irs2026CuentaMenor": "¿Desea información sobre cuentas Trump para menores?", "irs2026CostoHogar": "¿Pagó más de la mitad de los gastos de mantener su hogar?", "irs2026EnergiaAnterior": "¿Tiene créditos de energía de años anteriores o un vehículo limpio contratado antes del 01/10/2025?", "irs2026HogarPrincipalConyuge": "¿Su cónyuge vivió principalmente en EE. UU. más de la mitad de 2026?", "irs2026IngresosExterior": "¿Recibió ingresos del extranjero o pagó impuestos en otro país?", "cryptoTransactions": "Selección anterior de transacciones de activos digitales", "cryptoBoughtHeld": "Compra o tenencia anterior de activos digitales", "cryptoSoldExchangedSpent": "Venta o intercambio anterior de activos digitales", "cryptoReceivedEarned": "Activos digitales recibidos anteriormente", "cryptoHasCompleteHistory": "Historial de activos digitales anteriormente indicado", "cryptoReceived1099": "Formulario de activos digitales anteriormente indicado", "cryptoPlatformsWallets": "Plataformas anteriormente indicadas", "irs2026Universidad": "Gastos universitarios informados en el cuestionario anterior"};
@@ -1208,6 +1219,10 @@ function collectAnswers(){
   }
   if(!annual2026)collectHealthEdu2026(a);
   if(returningTaxClient){a.agrTaxRenewalV1='yes';if(maritalStatus.value&&maritalStatus.value!=='married'){for(const k of Object.keys(a))if(/^spouse|^irs2026(AutorizacionLaboral|SSNValido)Conyuge/.test(k))a[k]='';for(const k of ['spouseFirstName','spouseMiddleName','spouseFirstLastName','spouseSecondLastName','spouseLastName','spouseDOB'])a[k]='';}}
+  if(agrRenewalChoicesV3){
+    if(a.directDepositChoice!=='yes')delete a.agrRenewalBankV3;
+    if(a.directDepositChoice==='yes'&&a.agrRenewalBankV3==='same')for(const key of ['bankName','bankAccountHolder','bankAccountType','bankRoutingNumber','bankAccountNumber','bankAccountNumberConfirm'])delete a[key];
+  }
   a.taxIntakeType='tax-master';
   a.requiresScheduleCReview=selfEmployment.value==='yes';
 
@@ -1224,7 +1239,7 @@ form.addEventListener('invalid',e=>{if(annual2026){const d=e.target.closest('det
 form.addEventListener('input',updateProgress);form.addEventListener('change',updateProgress);
  form.addEventListener('input',e=>{
    if(!returningTaxClient||!e.isTrusted)return;
-   if(e.target.id!=='dependentCount'&&!/^(taxpayer(FirstName|MiddleName|LastName|SecondLastName|DOB|Phone|Email|Address|Unit|City|State|Zip)|spouse(FirstName|MiddleName|FirstLastName|SecondLastName|DOB)|dependent_\d+_(firstName|middleName|lastName|secondLastName|dob|relationship))$/.test(e.target.name||''))return;
+   if(e.target.id!=='dependentCount'&&!/^(taxpayer(FirstName|MiddleName|LastName|SecondLastName|DOB|Phone|Email|Address|Unit|City|State|Zip|Occupation)|spouse(FirstName|MiddleName|FirstLastName|SecondLastName|DOB|Occupation)|dependent_\d+_(firstName|middleName|lastName|secondLastName|dob|relationship))$/.test(e.target.name||''))return;
    const choice=form.elements.personalInfoChanged;
    if(choice.value==='no'){choice.value='yes';syncPersonalChange();}
  });
@@ -1255,8 +1270,13 @@ function syncBankingSection(){
     document.getElementById('bankAccountNumberConfirm')
   ].filter(Boolean);
 
-  const enabled=
-    choice.value==='yes';
+  const reuse=form.elements.agrRenewalBankV3;
+  const offer=agrRenewalChoicesV3&&choice.value==='yes';
+  document.getElementById('agrRenewalBankBlockV3').classList.toggle('hidden',!offer);
+  reuse.disabled=!offer;reuse.required=offer;
+  const enabled=choice.value==='yes'&&(!offer||reuse.value==='update');
+  if(agrRenewalChoicesV3)bankFields.forEach(el=>el.disabled=!enabled);
+
 
   block.classList.toggle(
     'hidden',
@@ -1282,6 +1302,12 @@ function validateBanking(){
     choice.value!=='yes'
   ){
     return true;
+  }
+
+  if(agrRenewalChoicesV3){
+    const mode=form.elements.agrRenewalBankV3.value;
+    if(mode==='same')return true;
+    if(mode!=='update'){showStatus('Confirme si utilizará la misma cuenta o escribirá otra.','error');return false;}
   }
 
   const routing=
@@ -1372,8 +1398,7 @@ document.addEventListener(
   e=>{
 
     if(
-      e.target?.id===
-      'directDepositChoice'
+      ['directDepositChoice','agrRenewalBankV3'].includes(e.target?.id)
     ){
       syncBankingSection();
       updateProgress();
@@ -1391,6 +1416,9 @@ function syncPersonalChange(){
   if(!selector||!gate||!cert||!certBox)return;
   gate.classList.toggle('hidden',!returningTaxClient);
   selector.required=returningTaxClient;
+  const ids=form.elements.agrRenewalIdsV3;
+  document.getElementById('agrRenewalIdsBlockV3').classList.toggle('hidden',!agrRenewalChoicesV3);
+  ids.disabled=!agrRenewalChoicesV3;ids.required=agrRenewalChoicesV3;
   if(!returningTaxClient)selector.value='yes';
   const unchanged=returningTaxClient&&selector.value==='no';
   certBox.classList.toggle('hidden',!unchanged);
@@ -1821,6 +1849,13 @@ async function load(){
     const storedChoice=intake.answers?.personalInfoChanged;
     loadedAnswers.personalInfoChanged=['yes','no'].includes(storedChoice)?storedChoice:'';
     intakeTaxYear=determineTaxYear(intake.prefill||{});
+    if(!/^20\d{2}$/.test(intakeTaxYear)||Number(intake.prefill.carriedFromTaxYear)>=Number(intakeTaxYear))throw Error('No podemos verificar el año fiscal de este enlace. Comuníquese con AGR.');
+    const alreadySubmitted=['reviewed','pending_review'].includes(intake.status)||!!intake.submitted_at;
+    agrRenewalChoicesV3=!alreadySubmitted||!!(intake.answers?.agrRenewalIdsV3||intake.answers?.agrRenewalBankV3);
+    if(agrRenewalChoicesV3&&loadedAnswers.directDepositChoice==='yes'&&!loadedAnswers.agrRenewalBankV3&&loadedAnswers.bankAccountNumber)loadedAnswers.agrRenewalBankV3='update';
+    document.getElementById('agrRenewalFiscalYearV3').textContent=intakeTaxYear;
+    const fiscalLabel=[...form.querySelectorAll('label')].find(el=>el.textContent.trim()==='Estado civil al 31 de diciembre');
+    if(fiscalLabel)fiscalLabel.textContent='Estado civil al 31 de diciembre de '+intakeTaxYear;
     annual2026=intakeTaxYear==='2026';
     document.getElementById('taxIntakeTitle').textContent=intakeTaxYear?'Tax Master Intake · Año fiscal '+intakeTaxYear:'Tax Master Intake';
     if(annual2026){
